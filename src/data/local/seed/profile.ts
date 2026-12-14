@@ -1,4 +1,5 @@
 import type { ResearcherProfile } from '../../types'
+import { cvEn, cvKo } from './cv'
 
 /**
  * 교수 프로필.
@@ -34,8 +35,10 @@ export const profile: ResearcherProfile = {
       '정기 연구 세미나 일정은 추후 안내합니다. (임시 문구)',
     ],
   },
+  cv: cvKo,
   i18n: {
     en: {
+      cv: cvEn,
       name: 'Kwonhyuk Jung',
       title: 'Assistant Professor',
       affiliation: 'Department of Sport Marketing, Keimyung University',

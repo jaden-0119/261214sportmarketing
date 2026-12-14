@@ -68,6 +68,24 @@ export interface Project {
   i18n?: { en?: Partial<Pick<Project, 'title' | 'summary' | 'funder' | 'members'>> }
 }
 
+/** 약력(CV)의 한 항목. detail은 학위논문 제목처럼 아래 줄에 작게 붙이는 설명 */
+export interface CvEntry {
+  text: string
+  detail?: string
+}
+
+/** 약력의 소항목 묶음 (예: 자격 중 "태권도 및 무도"). heading이 없으면 제목 없이 나열 */
+export interface CvGroup {
+  heading?: string
+  entries: CvEntry[]
+}
+
+export interface CvSection {
+  id: string
+  title: string
+  groups: CvGroup[]
+}
+
 /** 교수(연구 책임자) 프로필. Firestore의 profile/main 문서에 해당한다. */
 export interface ResearcherProfile {
   name: string
@@ -90,7 +108,9 @@ export interface ResearcherProfile {
     /** 연구실 구성원·모집 안내 등 자유 서술 */
     notes: string[]
   }
-  /** 영어 화면용 번역. 있는 항목만 덮어쓴다(lab은 통째로 교체). */
+  /** 학력·경력·수상·자격 등 약력(CV). 영어 화면용은 i18n.en.cv에 통째로 넣는다. */
+  cv?: CvSection[]
+  /** 영어 화면용 번역. 있는 항목만 덮어쓴다(lab, cv는 통째로 교체). */
   i18n?: { en?: Partial<Omit<ResearcherProfile, 'i18n'>> }
 }
 
