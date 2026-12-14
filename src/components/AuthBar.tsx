@@ -28,7 +28,7 @@ export function AuthBar() {
           onClick={() => void signIn()}
           className="rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white transition-colors hover:bg-navy-700"
         >
-          데모 사용자로 로그인
+          {isDemo ? '데모 사용자로 로그인' : 'Google로 로그인'}
         </button>
       )}
     </div>

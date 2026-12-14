@@ -80,19 +80,18 @@ netlify.toml         Netlify 배포 설정
 .env.example         환경 변수 예시
 ```
 
-## 5. Firebase 연동 예정 구조
+## 5. Firebase 연동 (구현 완료)
 
-화면은 `src/data/index.ts`가 돌려주는 서비스(`portfolio`, `discussion`, `auth`)만 사용합니다. 따라서 Firebase로 바꿀 때는 아래만 하면 됩니다.
+`VITE_DATA_SOURCE=firebase`로 바꾸면 Firestore + Google 로그인으로 동작합니다. (Spark 무료 요금제 범위만 사용)
 
-1. Firebase 프로젝트를 만들고 **Spark(무료)** 요금제로 Firestore와 Google 로그인만 켭니다.
-   (Cloud Functions, Cloud Storage 등 Blaze가 필요한 기능은 쓰지 않습니다.)
-2. `npm install firebase` 후 `src/data/firebase/`에 세 가지 구현체를 만듭니다.
-   - `PortfolioRepository` → Firestore `profile`, `publications`, `projects` 읽기
-   - `DiscussionRepository` → Firestore `comments` (`onSnapshot`으로 `subscribeComments` 구현)
-   - `AuthService` → Google 로그인 + 첫 로그인 시 `users/{uid}`를 `role: 'pending'`으로 생성
-3. `.env.local`에 Firebase 키와 `VITE_DATA_SOURCE=firebase`를 넣습니다. (Netlify에는 사이트 설정의 Environment variables에 같은 값을 등록)
-4. `firestore.rules`와 복합 색인(`firestore.indexes.json`)을 Firebase에 적용합니다.
-5. 교수 본인이 로그인한 뒤 콘솔에서 본인 `users` 문서의 `role`을 `admin`으로 바꿉니다. 이후 동료가 가입하면 `member`로 승인합니다.
+1. Firebase 콘솔에서 프로젝트를 만들고 **Authentication → Sign-in method → Google**을 켭니다.
+2. **Authentication → Settings → Authorized domains**에 배포 주소(예: `jadenjeong.netlify.app`)를 추가합니다.
+3. **Firestore Database**를 만들고, **규칙** 탭에 `firestore.rules` 내용을 붙여넣어 게시합니다.
+4. **색인**에서 `comments` 복합 색인(`targetType`, `targetId`, `createdAt` 모두 오름차순)을 만듭니다. (`firestore.indexes.json`과 같은 내용. 처음 실행할 때 브라우저 콘솔의 오류 링크를 눌러도 만들어집니다.)
+5. Netlify(또는 `.env.local`)에 `VITE_DATA_SOURCE=firebase`와 `VITE_FIREBASE_*` 4개 값을 넣고 다시 배포합니다.
+6. 교수 본인이 사이트에서 Google 로그인한 뒤, Firestore의 `users/본인uid` 문서에서 `role`을 `admin`으로 직접 바꿉니다. 이후 동료는 로그인하면 `pending`으로 등록되고, 교수가 `member`로 바꾸면 토론에 참여할 수 있습니다.
+
+논문·프로젝트·프로필은 Firestore에 문서가 없으면 샘플 파일(`seed/`)을 대신 보여 줍니다. Firestore에 데이터를 넣으면 자동으로 그쪽이 우선합니다.
 
 데이터 구조·권한 규칙의 자세한 설명은 [docs/DATA_MODEL.md](docs/DATA_MODEL.md)를 보세요.
 

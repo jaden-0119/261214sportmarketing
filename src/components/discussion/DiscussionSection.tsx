@@ -48,7 +48,11 @@ export function DiscussionSection({ targetType, targetId }: Props) {
       </h2>
 
       <div className="mt-4">
-        {user ? (
+        {user && user.role === 'pending' ? (
+          <div className="rounded-xl border border-gold-400 bg-gold-100 p-5 text-sm">
+            승인 대기 중입니다. 관리자가 승인하면 토론에 참여할 수 있습니다.
+          </div>
+        ) : user ? (
           <CommentForm
             label="의견 남기기"
             submitLabel="댓글 등록"
