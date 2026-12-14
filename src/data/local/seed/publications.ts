@@ -43,7 +43,7 @@ export const publications: Publication[] = [
     abstract: '',
     keywords: [],
     type: 'journal',
-    indexing: ['SCOPUS'],
+    indexing: ['SSCI'],
     featured: true,
     createdAt: stamp,
     updatedAt: stamp,
