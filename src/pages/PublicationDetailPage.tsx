@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import { AsyncBoundary } from '../components/AsyncBoundary'
-import { CopyCitationButton } from '../components/CopyCitationButton'
+import { CitationPanel } from '../components/CitationPanel'
 import { DiscussionSection } from '../components/discussion/DiscussionSection'
 import { publicationTypeKey } from '../components/labels'
 import { SectionHeading } from '../components/SectionHeading'
@@ -10,7 +10,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
 import { useI18n } from '../i18n/useI18n'
-import { doiToUrl, formatApaCitation } from '../lib/apa'
+import { doiToUrl } from '../lib/apa'
 import { NotFoundPage } from './NotFoundPage'
 
 export function PublicationDetailPage() {
@@ -111,13 +111,7 @@ export function PublicationDetailPage() {
 
           <section aria-labelledby="cite-heading" className="mt-10">
             <SectionHeading id="cite-heading">{t('pub.cite')}</SectionHeading>
-            <p className="mt-4 rounded-lg border-l-4 border-km-red bg-km-blue-50 p-4 font-serif text-sm leading-relaxed">
-              {formatApaCitation(pub)}
-            </p>
-            <p className="mt-1 text-xs text-slate-600">{t('pub.citeNote')}</p>
-            <div className="mt-2">
-              <CopyCitationButton text={formatApaCitation(pub)} />
-            </div>
+            <CitationPanel pub={pub} />
           </section>
 
           <DiscussionSection targetType="publication" targetId={pub.id} />
