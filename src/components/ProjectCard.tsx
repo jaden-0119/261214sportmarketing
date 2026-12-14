@@ -8,7 +8,7 @@ import { Tag } from './Tag'
 export function ProjectCard({ project }: { project: Project }) {
   const { t } = useI18n()
   return (
-    <article className="group rounded-xl border border-slate-200 border-l-4 border-l-gold-500 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <article className="group rounded-xl border border-slate-200 border-l-4 border-l-km-red bg-white p-5 shadow-sm transition hover:shadow-md">
       <div className="flex flex-wrap items-center gap-2">
         <Tag tone={project.status === 'ongoing' ? 'amber' : 'slate'}>
           {t(projectStatusKey[project.status])}

@@ -36,7 +36,7 @@ export function Layout() {
           <Link to="/" className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-km-blue-900 font-serif text-sm font-bold text-gold-400"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-km-blue-900 font-serif text-sm font-bold text-km-red-light"
             >
               SC
             </span>
@@ -56,7 +56,7 @@ export function Layout() {
                     className={({ isActive }) =>
                       `block whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border-gold-500 text-km-blue-900'
+                          ? 'border-km-red text-km-blue-900'
                           : 'border-transparent text-muted hover:text-km-blue-900'
                       }`
                     }

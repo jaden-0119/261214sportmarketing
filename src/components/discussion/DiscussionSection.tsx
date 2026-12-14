@@ -54,7 +54,7 @@ export function DiscussionSection({ targetType, targetId }: Props) {
 
       <div className="mt-4">
         {user && user.role === 'pending' ? (
-          <div className="rounded-xl border border-gold-400 bg-gold-100 p-5 text-sm">
+          <div className="rounded-xl border border-km-red-light bg-km-red-50 p-5 text-sm">
             {t('discussion.pending')}
           </div>
         ) : user ? (

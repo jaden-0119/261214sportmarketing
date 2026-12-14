@@ -9,7 +9,7 @@ export function AuthBar() {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       {isDemo && (
-        <span className="rounded-md bg-gold-100 px-2 py-1 text-xs font-medium text-[#7a5a14]">
+        <span className="rounded-md bg-km-red-50 px-2 py-1 text-xs font-medium text-km-red-700">
           {t('auth.demoBadge')}
         </span>
       )}

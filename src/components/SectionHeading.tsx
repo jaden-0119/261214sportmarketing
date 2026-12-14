@@ -16,7 +16,7 @@ export function SectionHeading({
         id={id}
         className="flex items-center gap-3 text-xl font-bold text-km-blue-900 sm:text-2xl"
       >
-        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-gold-500" />
+        <span aria-hidden="true" className="h-6 w-1 rounded-full bg-km-red" />
         {children}
       </h2>
       {aside && <div className="text-sm">{aside}</div>}

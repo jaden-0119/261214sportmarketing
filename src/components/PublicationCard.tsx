@@ -11,7 +11,7 @@ export function PublicationCard({ pub }: { pub: Publication }) {
     <article className="group flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-km-blue-900/40 hover:shadow-md">
       <p
         aria-label={lang === 'ko' ? `${pub.year}년` : String(pub.year)}
-        className="w-14 shrink-0 font-serif text-xl font-bold text-gold-700"
+        className="w-14 shrink-0 font-serif text-xl font-bold text-km-red-700"
       >
         {pub.year}
       </p>
