@@ -1,5 +1,4 @@
 import { useCallback } from 'react'
-import { CategoryTabs } from '../components/CategoryTabs'
 import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
 import { projectStatusKey } from '../components/labels'
@@ -27,7 +26,6 @@ export function ProjectsPage() {
         title={t('projs.title')}
         description={t('projs.desc')}
       />
-      <CategoryTabs active="projects" />
       <AsyncBoundary loading={loading} error={error}>
         {STATUSES.map((status) => {
           const items = (data ?? []).filter((p) => p.status === status)
