@@ -20,7 +20,7 @@ export function CopyCitationButton({ text }: { text: string }) {
       <button
         type="button"
         onClick={() => void copy()}
-        className="rounded-md bg-navy-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-700"
+        className="rounded-md bg-km-blue-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-km-blue-800"
       >
         {t('copy.button')}
       </button>

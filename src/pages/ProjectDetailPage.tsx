@@ -34,10 +34,10 @@ export function ProjectDetailPage() {
     <AsyncBoundary loading={loading} error={error}>
       {data && (
         <article>
-          <Link to="/projects" className="text-sm text-navy-700 underline">
+          <Link to="/projects" className="text-sm text-km-blue-900 underline">
             {t('proj.back')}
           </Link>
-          <h1 className="mt-4 text-2xl font-bold leading-snug text-navy-900 sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold leading-snug text-km-blue-900 sm:text-3xl">
             {data.project.title}
           </h1>
           <div className="mt-2">
@@ -70,7 +70,7 @@ export function ProjectDetailPage() {
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {data.related.map((p) => (
                   <li key={p.id}>
-                    <Link to={`/publications/${p.id}`} className="text-navy-700 underline">
+                    <Link to={`/publications/${p.id}`} className="text-km-blue-900 underline">
                       {p.title}
                     </Link>
                   </li>

@@ -49,7 +49,7 @@ export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, o
         <button
           type="submit"
           disabled={busy || body.trim().length === 0}
-          className="rounded-md bg-navy-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-navy-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="rounded-md bg-km-blue-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-km-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
           {submitLabel}
         </button>

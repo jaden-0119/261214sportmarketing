@@ -12,7 +12,10 @@ export function SectionHeading({
 }) {
   return (
     <div className="flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
-      <h2 id={id} className="flex items-center gap-3 text-xl font-bold text-navy-900 sm:text-2xl">
+      <h2
+        id={id}
+        className="flex items-center gap-3 text-xl font-bold text-km-blue-900 sm:text-2xl"
+      >
         <span aria-hidden="true" className="h-6 w-1 rounded-full bg-gold-500" />
         {children}
       </h2>

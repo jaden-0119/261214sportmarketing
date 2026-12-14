@@ -65,7 +65,7 @@ export function PublicationsPage() {
           className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3"
         >
           <div className="sm:col-span-3">
-            <label htmlFor="pub-search" className="text-sm font-medium text-navy-900">
+            <label htmlFor="pub-search" className="text-sm font-medium text-km-blue-900">
               {t('pubs.search')}
             </label>
             <input
@@ -77,7 +77,7 @@ export function PublicationsPage() {
             />
           </div>
           <div>
-            <label htmlFor="pub-year" className="text-sm font-medium text-navy-900">
+            <label htmlFor="pub-year" className="text-sm font-medium text-km-blue-900">
               {t('pubs.year')}
             </label>
             <select
@@ -95,7 +95,7 @@ export function PublicationsPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="pub-type" className="text-sm font-medium text-navy-900">
+            <label htmlFor="pub-type" className="text-sm font-medium text-km-blue-900">
               {t('pubs.type')}
             </label>
             <select
@@ -113,7 +113,7 @@ export function PublicationsPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="pub-indexing" className="text-sm font-medium text-navy-900">
+            <label htmlFor="pub-indexing" className="text-sm font-medium text-km-blue-900">
               {t('pubs.indexing')}
             </label>
             <select

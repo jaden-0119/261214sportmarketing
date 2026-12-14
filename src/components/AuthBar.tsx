@@ -15,7 +15,7 @@ export function AuthBar() {
       )}
       {user ? (
         <>
-          <span className="font-medium text-navy-900">{user.displayName}</span>
+          <span className="font-medium text-km-blue-900">{user.displayName}</span>
           <button
             type="button"
             onClick={() => void signOut()}
@@ -28,7 +28,7 @@ export function AuthBar() {
         <button
           type="button"
           onClick={() => void signIn()}
-          className="rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white transition-colors hover:bg-navy-700"
+          className="rounded-md bg-km-blue-900 px-3 py-1.5 font-medium text-white transition-colors hover:bg-km-blue-800"
         >
           {isDemo ? t('auth.demoSignIn') : t('auth.googleSignIn')}
         </button>

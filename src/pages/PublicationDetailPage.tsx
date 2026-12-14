@@ -27,10 +27,10 @@ export function PublicationDetailPage() {
     <AsyncBoundary loading={loading} error={error}>
       {pub && (
         <article>
-          <Link to="/publications" className="text-sm text-navy-700 underline">
+          <Link to="/publications" className="text-sm text-km-blue-900 underline">
             {t('pub.back')}
           </Link>
-          <h1 className="mt-4 text-2xl font-bold leading-snug text-navy-900 sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold leading-snug text-km-blue-900 sm:text-3xl">
             {pub.title}
           </h1>
           <p className="mt-3 text-base text-ink">{pub.authors.join(', ')}</p>
@@ -67,7 +67,7 @@ export function PublicationDetailPage() {
             <dd>
               {pub.doi ? (
                 <a
-                  className="text-navy-700 underline"
+                  className="text-km-blue-900 underline"
                   href={doiToUrl(pub.doi)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -83,7 +83,7 @@ export function PublicationDetailPage() {
                 <dt className="font-semibold text-muted">{t('pub.link')}</dt>
                 <dd>
                   <a
-                    className="text-navy-700 underline"
+                    className="text-km-blue-900 underline"
                     href={pub.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -109,7 +109,7 @@ export function PublicationDetailPage() {
 
           <section aria-labelledby="cite-heading" className="mt-10">
             <SectionHeading id="cite-heading">{t('pub.cite')}</SectionHeading>
-            <p className="mt-4 rounded-lg border-l-4 border-gold-500 bg-navy-50 p-4 font-serif text-sm leading-relaxed">
+            <p className="mt-4 rounded-lg border-l-4 border-gold-500 bg-km-blue-50 p-4 font-serif text-sm leading-relaxed">
               {formatApaCitation(pub)}
             </p>
             <p className="mt-1 text-xs text-slate-600">{t('pub.citeNote')}</p>

@@ -35,11 +35,11 @@ export function Layout() {
           <Link to="/" className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-900 font-serif text-sm font-bold text-gold-400"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-km-blue-900 font-serif text-sm font-bold text-gold-400"
             >
               SC
             </span>
-            <span className="font-serif text-lg font-bold text-navy-900">{t('brand')}</span>
+            <span className="font-serif text-lg font-bold text-km-blue-900">{t('brand')}</span>
           </Link>
           <div className="flex flex-wrap items-center gap-3">
             <AuthBar />
@@ -55,8 +55,8 @@ export function Layout() {
                     className={({ isActive }) =>
                       `block whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border-gold-500 text-navy-900'
-                          : 'border-transparent text-muted hover:text-navy-900'
+                          ? 'border-gold-500 text-km-blue-900'
+                          : 'border-transparent text-muted hover:text-km-blue-900'
                       }`
                     }
                   >
@@ -79,7 +79,7 @@ export function Layout() {
         )}
       </main>
 
-      <footer className="bg-navy-950 text-sm text-slate-300">
+      <footer className="border-t-4 border-km-red bg-km-blue-950 text-sm text-slate-300">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-serif text-base font-semibold text-white">{t('brand')}</p>
           <p className="text-slate-400">{t('footer.sample')}</p>

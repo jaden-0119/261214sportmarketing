@@ -26,7 +26,7 @@ function Avatar({ name, photoURL }: { name: string; photoURL: string | null }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-sm font-semibold text-white"
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-km-blue-900 text-sm font-semibold text-white"
     >
       {name.charAt(0)}
     </span>
@@ -86,7 +86,7 @@ export function CommentItem({
           {canReply && (
             <button
               type="button"
-              className="text-navy-700 hover:underline"
+              className="text-km-blue-900 hover:underline"
               onClick={() => setMode('reply')}
             >
               {t('comment.reply')}
@@ -96,7 +96,7 @@ export function CommentItem({
             <>
               <button
                 type="button"
-                className="text-navy-700 hover:underline"
+                className="text-km-blue-900 hover:underline"
                 onClick={() => setMode('edit')}
               >
                 {t('comment.edit')}

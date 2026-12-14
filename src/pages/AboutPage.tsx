@@ -40,7 +40,7 @@ export function AboutPage() {
                 </dd>
                 <dt className="font-semibold text-muted">{t('about.email')}</dt>
                 <dd>
-                  <a className="text-navy-700 underline" href={`mailto:${profile.email}`}>
+                  <a className="text-km-blue-900 underline" href={`mailto:${profile.email}`}>
                     {profile.email}
                   </a>
                 </dd>
@@ -51,7 +51,7 @@ export function AboutPage() {
                     <dt className="font-semibold text-muted">{t('about.website')}</dt>
                     <dd>
                       <a
-                        className="text-navy-700 underline"
+                        className="text-km-blue-900 underline"
                         href={profile.links.website}
                         target="_blank"
                         rel="noopener noreferrer"

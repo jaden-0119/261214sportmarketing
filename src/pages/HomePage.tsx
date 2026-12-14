@@ -31,7 +31,7 @@ export function HomePage() {
       {data && (
         <>
           {/* 히어로: 전체 폭 네이비 배경에 교수 소개 */}
-          <section aria-labelledby="profile-heading" className="bg-navy-900 text-white">
+          <section aria-labelledby="profile-heading" className="bg-km-blue-900 text-white">
             <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-12 sm:flex-row sm:items-center sm:py-16">
               {data.profile.photoURL ? (
                 <img
@@ -43,7 +43,7 @@ export function HomePage() {
                 <div
                   role="img"
                   aria-label={t('home.photoPlaceholderLabel')}
-                  className="flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-sm text-slate-300 ring-4 ring-gold-500/60"
+                  className="flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl bg-km-blue-800 text-sm text-slate-300 ring-4 ring-gold-500/60"
                 >
                   {t('home.photoPlaceholder')}
                 </div>
@@ -120,7 +120,7 @@ export function HomePage() {
                 [t('home.ongoing'), data.projects.filter((p) => p.status === 'ongoing').length],
               ].map(([label, value]) => (
                 <div key={label} className="py-5 text-center">
-                  <dd className="font-serif text-3xl font-bold text-navy-900">{value}</dd>
+                  <dd className="font-serif text-3xl font-bold text-km-blue-900">{value}</dd>
                   <dt className="mt-1 text-xs text-muted">{label}</dt>
                 </div>
               ))}
@@ -132,7 +132,7 @@ export function HomePage() {
               <SectionHeading
                 id="recent-heading"
                 aside={
-                  <Link to="/publications" className="font-medium text-navy-700 hover:underline">
+                  <Link to="/publications" className="font-medium text-km-blue-900 hover:underline">
                     {t('common.viewAll')}
                   </Link>
                 }
@@ -150,7 +150,7 @@ export function HomePage() {
               <SectionHeading
                 id="ongoing-heading"
                 aside={
-                  <Link to="/projects" className="font-medium text-navy-700 hover:underline">
+                  <Link to="/projects" className="font-medium text-km-blue-900 hover:underline">
                     {t('common.viewAll')}
                   </Link>
                 }

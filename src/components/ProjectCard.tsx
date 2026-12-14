@@ -17,7 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {formatYearMonth(project.startDate)} ~ {formatYearMonth(project.endDate)}
         </span>
       </div>
-      <h3 className="mt-2 text-base font-semibold leading-snug text-navy-900">
+      <h3 className="mt-2 text-base font-semibold leading-snug text-km-blue-900">
         <Link to={`/projects/${project.id}`} className="group-hover:underline">
           {project.title}
         </Link>

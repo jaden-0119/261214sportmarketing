@@ -24,7 +24,9 @@ export function LanguageToggle() {
           aria-pressed={lang === o.value}
           onClick={() => setLang(o.value)}
           className={`px-2.5 py-1.5 transition-colors ${
-            lang === o.value ? 'bg-navy-900 text-white' : 'bg-white text-muted hover:bg-slate-100'
+            lang === o.value
+              ? 'bg-km-blue-900 text-white'
+              : 'bg-white text-muted hover:bg-slate-100'
           }`}
         >
           {o.label}

@@ -41,8 +41,11 @@ export function DiscussionSection({ targetType, targetId }: Props) {
   }
 
   return (
-    <section aria-labelledby="discussion-heading" className="mt-14 border-t-2 border-navy-900 pt-8">
-      <h2 id="discussion-heading" className="text-2xl font-bold text-navy-900">
+    <section
+      aria-labelledby="discussion-heading"
+      className="mt-14 border-t-2 border-km-blue-900 pt-8"
+    >
+      <h2 id="discussion-heading" className="text-2xl font-bold text-km-blue-900">
         {t('discussion.title')}{' '}
         <span className="text-base font-normal text-slate-600">
           ({comments.filter((c) => !c.deleted).length})
@@ -68,7 +71,7 @@ export function DiscussionSection({ targetType, targetId }: Props) {
             <button
               type="button"
               onClick={() => void signIn()}
-              className="mt-3 rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white hover:bg-navy-700"
+              className="mt-3 rounded-md bg-km-blue-900 px-3 py-1.5 font-medium text-white hover:bg-km-blue-800"
             >
               {isDemo ? t('auth.demoSignIn') : t('auth.googleSignIn')}
             </button>
