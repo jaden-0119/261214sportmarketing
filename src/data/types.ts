@@ -101,10 +101,22 @@ export interface ResearcherProfile {
     orcid: string
     website: string
   }
+  /** 연구 분야 표(분야명 + 주요 연구 내용) */
+  researchAreas?: { field: string; topics: string }[]
+  /** 연구자 소개 본문 단락들(연구실 소개 페이지에 표시) */
+  intro?: string[]
   lab: {
     name: string
     description: string
+    /** 연구실 이름 아래에 보여 줄 영문명·약어 등 */
+    subtitle?: string
+    /** description 뒤에 이어지는 본문 단락들 */
+    paragraphs?: string[]
+    /** 한 줄 슬로건(예: Research Philosophy) */
+    philosophy?: string
     address: string
+    phone?: string
+    fax?: string
     /** 연구실 구성원·모집 안내 등 자유 서술 */
     notes: string[]
   }
