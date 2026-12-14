@@ -264,7 +264,7 @@ export const publications: Publication[] = [
   {
     id: 'pub-14',
     title: '텍스트 마이닝 기법을 활용한 ‘골프공’에 관한 키워드 분석',
-    authors: ['유지웅', '정권혁'],
+    authors: ['정권혁', '유지웅'],
     year: 2024,
     venue: '대한스포츠융합학회지',
     volume: '22',
