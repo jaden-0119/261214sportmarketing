@@ -2,7 +2,7 @@ import type { ResearcherProfile } from '../../types'
 
 /**
  * 교수 프로필.
- * 이름·소속·직위는 실제 정보이고, 소개문·이메일·주소·링크는 임시 값입니다. 본인 정보로 바꿔 주세요.
+ * 이름·소속·직위·이메일·사진·Scholar/ORCID 링크는 실제 정보이고, 소개문·연구실 주소는 임시 값입니다.
  * 영어 화면에 보이는 내용은 아래 i18n.en 안에 있습니다. (영문 이름 표기는 확인 후 수정하세요.)
  */
 export const profile: ResearcherProfile = {
@@ -17,11 +17,11 @@ export const profile: ResearcherProfile = {
     '팬 참여',
     '스포츠 마케팅',
   ],
-  email: 'sample@example.com',
-  photoURL: '',
+  email: 'jadenjeong@kmu.ac.kr',
+  photoURL: '/profile.jpg',
   links: {
-    scholar: 'https://scholar.google.com/',
-    orcid: 'https://orcid.org/',
+    scholar: 'https://scholar.google.com/citations?user=y7btkEsAAAAJ&hl=ko',
+    orcid: 'https://orcid.org/0009-0009-8559-2191',
     website: '',
   },
   lab: {

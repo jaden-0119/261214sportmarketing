@@ -37,13 +37,13 @@ export function HomePage() {
                 <img
                   src={data.profile.photoURL}
                   alt={t('home.photoAlt', { name: data.profile.name })}
-                  className="h-40 w-40 shrink-0 rounded-2xl object-cover ring-4 ring-gold-500/60"
+                  className="aspect-[800/1029] w-40 shrink-0 rounded-2xl object-cover ring-4 ring-gold-500/60 sm:w-44"
                 />
               ) : (
                 <div
                   role="img"
                   aria-label={t('home.photoPlaceholderLabel')}
-                  className="flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl bg-km-blue-800 text-sm text-slate-300 ring-4 ring-gold-500/60"
+                  className="flex aspect-[800/1029] w-40 shrink-0 items-center justify-center rounded-2xl bg-km-blue-800 text-sm text-slate-300 ring-4 ring-gold-500/60"
                 >
                   {t('home.photoPlaceholder')}
                 </div>
