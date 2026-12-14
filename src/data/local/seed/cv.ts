@@ -53,6 +53,7 @@ export const cvKo: CvSection[] = [
           { text: '㈜핏닥 이사' },
           { text: 'WTPTA 이사' },
           { text: '경희대학교 2급 생활스포츠지도사 연수원 강사' },
+          { text: '계명대학교 노인스포츠지도사 연수원 강사' },
           { text: '경기도태권도협회 겨루기 상임심판' },
           { text: '경기도스키협회 알파인 종목 코치' },
         ],
@@ -276,6 +277,7 @@ export const cvEn: CvSection[] = [
           {
             text: 'Instructor, Level-2 Recreational Sport Instructor Training Institute, Kyung Hee University',
           },
+          { text: 'Instructor, Senior Sport Instructor Training Institute, Keimyung University' },
           { text: 'Standing Referee (Sparring), Gyeonggi-do Taekwondo Association' },
           { text: 'Coach (Alpine), Gyeonggi-do Ski Association' },
         ],
