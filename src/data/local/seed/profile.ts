@@ -2,7 +2,7 @@ import type { ResearcherProfile } from '../../types'
 
 /**
  * 교수 프로필.
- * 이름·소속·직위·이메일·사진·Scholar/ORCID 링크는 실제 정보이고, 소개문·연구실 주소는 임시 값입니다.
+ * 이름·소속·직위·이메일·사진·Scholar/ORCID 링크는 실제 정보이고, 소개문은 임시 값입니다.
  * 영어 화면에 보이는 내용은 아래 i18n.en 안에 있습니다. (영문 이름 표기는 확인 후 수정하세요.)
  */
 export const profile: ResearcherProfile = {
@@ -28,7 +28,7 @@ export const profile: ResearcherProfile = {
     name: '스포츠 소비심리 연구실',
     description:
       '스포츠 소비자의 심리와 행동을 데이터에 기반해 분석하는 연구실입니다. 이 소개문은 임시 문구이므로 실제 연구실 설명으로 바꿔 주세요.',
-    address: '계명대학교 (상세 위치는 실제 주소로 바꿔 주세요)',
+    address: '대구광역시 달서구 달구벌대로 1095, 계명대학교 체육관 108호',
     notes: [
       '대학원생 및 연구 협력 문의는 이메일로 보내 주세요.',
       '정기 연구 세미나 일정은 추후 안내합니다. (임시 문구)',
@@ -51,7 +51,8 @@ export const profile: ResearcherProfile = {
         name: 'Sport Consumer Psychology Lab',
         description:
           'We analyze the psychology and behavior of sport consumers using data. This description is a placeholder; please replace it with the actual lab description.',
-        address: 'Keimyung University (replace with the actual location)',
+        address:
+          'Room 108, Gymnasium, Keimyung University, 1095 Dalgubeol-daero, Dalseo-gu, Daegu, Republic of Korea',
         notes: [
           'Graduate students and research collaborators are welcome to contact us by email.',
           'The regular research seminar schedule will be announced later. (placeholder)',
