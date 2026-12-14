@@ -1,0 +1,25 @@
+import { Route, Routes } from 'react-router'
+import { Layout } from './components/Layout'
+import { AboutPage } from './pages/AboutPage'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
+import { ProjectsPage } from './pages/ProjectsPage'
+import { PublicationDetailPage } from './pages/PublicationDetailPage'
+import { PublicationsPage } from './pages/PublicationsPage'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="publications" element={<PublicationsPage />} />
+        <Route path="publications/:id" element={<PublicationDetailPage />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/:id" element={<ProjectDetailPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}

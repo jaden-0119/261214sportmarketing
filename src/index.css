@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+/* 키보드 포커스가 항상 눈에 띄도록 전역 포커스 링을 지정한다(접근성). */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
