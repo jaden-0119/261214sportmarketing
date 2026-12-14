@@ -22,7 +22,7 @@ function Avatar({ name, photoURL }: { name: string; photoURL: string | null }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-900 text-sm font-semibold text-white"
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-sm font-semibold text-white"
     >
       {name.charAt(0)}
     </span>
@@ -43,7 +43,7 @@ export function CommentItem({
   const canReply = user !== null && !isReply && !comment.deleted
 
   return (
-    <li className={isReply ? 'mt-3' : 'rounded-lg border border-slate-200 bg-white p-4'}>
+    <li className={isReply ? 'mt-3' : 'rounded-xl border border-slate-200 bg-white p-5 shadow-sm'}>
       <div className="flex items-center gap-2">
         <Avatar name={comment.authorName} photoURL={comment.authorPhotoURL} />
         <span className="text-sm font-semibold">{comment.authorName}</span>
@@ -81,7 +81,7 @@ export function CommentItem({
           {canReply && (
             <button
               type="button"
-              className="text-blue-800 hover:underline"
+              className="text-navy-700 hover:underline"
               onClick={() => setMode('reply')}
             >
               답글
@@ -91,7 +91,7 @@ export function CommentItem({
             <>
               <button
                 type="button"
-                className="text-blue-800 hover:underline"
+                className="text-navy-700 hover:underline"
                 onClick={() => setMode('edit')}
               >
                 수정

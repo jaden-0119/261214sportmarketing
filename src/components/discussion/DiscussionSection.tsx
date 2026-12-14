@@ -39,8 +39,8 @@ export function DiscussionSection({ targetType, targetId }: Props) {
   }
 
   return (
-    <section aria-labelledby="discussion-heading" className="mt-10">
-      <h2 id="discussion-heading" className="text-xl font-bold">
+    <section aria-labelledby="discussion-heading" className="mt-14 border-t-2 border-navy-900 pt-8">
+      <h2 id="discussion-heading" className="text-2xl font-bold text-navy-900">
         토론{' '}
         <span className="text-base font-normal text-slate-600">
           ({comments.filter((c) => !c.deleted).length})
@@ -57,12 +57,12 @@ export function DiscussionSection({ targetType, targetId }: Props) {
             }}
           />
         ) : (
-          <div className="rounded border border-slate-300 bg-slate-100 p-4 text-sm">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm">
             <p>로그인 후 참여할 수 있습니다.</p>
             <button
               type="button"
               onClick={() => void signIn()}
-              className="mt-2 rounded bg-blue-900 px-3 py-1.5 font-medium text-white hover:bg-blue-800"
+              className="mt-3 rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white hover:bg-navy-700"
             >
               {isDemo ? '데모 사용자로 로그인' : '로그인'}
             </button>

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
 const tones = {
-  slate: 'bg-slate-100 text-slate-800',
-  blue: 'bg-blue-100 text-blue-900',
-  green: 'bg-emerald-100 text-emerald-900',
-  amber: 'bg-amber-100 text-amber-900',
+  slate: 'bg-slate-100 text-slate-700 ring-slate-200',
+  blue: 'bg-navy-50 text-navy-800 ring-navy-100',
+  green: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+  amber: 'bg-gold-100 text-[#7a5a14] ring-gold-400/40',
 } as const
 
 export function Tag({
@@ -15,7 +15,9 @@ export function Tag({
   tone?: keyof typeof tones
 }) {
   return (
-    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>
+    <span
+      className={`inline-block rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${tones[tone]}`}
+    >
       {children}
     </span>
   )

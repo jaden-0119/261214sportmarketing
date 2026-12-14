@@ -4,6 +4,7 @@ import { AsyncBoundary } from '../components/AsyncBoundary'
 import { CopyCitationButton } from '../components/CopyCitationButton'
 import { DiscussionSection } from '../components/discussion/DiscussionSection'
 import { publicationTypeLabel } from '../components/labels'
+import { SectionHeading } from '../components/SectionHeading'
 import { Tag } from '../components/Tag'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -24,11 +25,13 @@ export function PublicationDetailPage() {
     <AsyncBoundary loading={loading} error={error}>
       {pub && (
         <article>
-          <Link to="/publications" className="text-sm text-blue-800 underline">
+          <Link to="/publications" className="text-sm text-navy-700 underline">
             ← 논문 목록
           </Link>
-          <h1 className="mt-3 text-2xl font-bold">{pub.title}</h1>
-          <p className="mt-2 text-slate-700">{pub.authors.join(', ')}</p>
+          <h1 className="mt-4 text-2xl font-bold leading-snug text-navy-900 sm:text-3xl">
+            {pub.title}
+          </h1>
+          <p className="mt-3 text-base text-ink">{pub.authors.join(', ')}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Tag tone="blue">{publicationTypeLabel[pub.type]}</Tag>
             {pub.indexing.map((i) => (
@@ -38,14 +41,14 @@ export function PublicationDetailPage() {
             ))}
           </div>
 
-          <dl className="mt-4 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="font-semibold">게재지</dt>
+          <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
+            <dt className="font-semibold text-muted">게재지</dt>
             <dd>{pub.venue}</dd>
-            <dt className="font-semibold">연도</dt>
+            <dt className="font-semibold text-muted">연도</dt>
             <dd>{pub.year}</dd>
             {pub.volume && (
               <>
-                <dt className="font-semibold">권(호)</dt>
+                <dt className="font-semibold text-muted">권(호)</dt>
                 <dd>
                   {pub.volume}
                   {pub.issue ? `(${pub.issue})` : ''}
@@ -54,15 +57,15 @@ export function PublicationDetailPage() {
             )}
             {pub.pages && (
               <>
-                <dt className="font-semibold">페이지</dt>
+                <dt className="font-semibold text-muted">페이지</dt>
                 <dd>{pub.pages}</dd>
               </>
             )}
-            <dt className="font-semibold">DOI</dt>
+            <dt className="font-semibold text-muted">DOI</dt>
             <dd>
               {pub.doi ? (
                 <a
-                  className="text-blue-800 underline"
+                  className="text-navy-700 underline"
                   href={doiToUrl(pub.doi)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -75,10 +78,10 @@ export function PublicationDetailPage() {
             </dd>
             {pub.url && (
               <>
-                <dt className="font-semibold">원문 링크</dt>
+                <dt className="font-semibold text-muted">원문 링크</dt>
                 <dd>
                   <a
-                    className="text-blue-800 underline"
+                    className="text-navy-700 underline"
                     href={pub.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -90,11 +93,9 @@ export function PublicationDetailPage() {
             )}
           </dl>
 
-          <section aria-labelledby="abstract-heading" className="mt-6">
-            <h2 id="abstract-heading" className="text-lg font-bold">
-              초록
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed">{pub.abstract}</p>
+          <section aria-labelledby="abstract-heading" className="mt-10">
+            <SectionHeading id="abstract-heading">초록</SectionHeading>
+            <p className="mt-4 text-[15px] leading-7">{pub.abstract}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="키워드">
               {pub.keywords.map((k) => (
                 <li key={k}>
@@ -104,11 +105,11 @@ export function PublicationDetailPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="cite-heading" className="mt-6">
-            <h2 id="cite-heading" className="text-lg font-bold">
-              인용 (APA 7)
-            </h2>
-            <p className="mt-2 rounded bg-slate-100 p-3 text-sm">{formatApaCitation(pub)}</p>
+          <section aria-labelledby="cite-heading" className="mt-10">
+            <SectionHeading id="cite-heading">인용 (APA 7)</SectionHeading>
+            <p className="mt-4 rounded-lg border-l-4 border-gold-500 bg-navy-50 p-4 font-serif text-sm leading-relaxed">
+              {formatApaCitation(pub)}
+            </p>
             <p className="mt-1 text-xs text-slate-600">
               붙여넣은 뒤 학술지명과 권 번호는 이탤릭으로 바꿔 주세요.
             </p>

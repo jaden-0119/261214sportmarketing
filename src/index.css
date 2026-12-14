@@ -1,7 +1,49 @@
 @import 'tailwindcss';
 
-/* 키보드 포커스가 항상 눈에 띄도록 전역 포커스 링을 지정한다(접근성). */
-:focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 2px;
+/* 디자인 토큰: 색·서체를 한곳에서 관리해 사이트 전체의 톤을 일관되게 유지한다. */
+@theme {
+  --color-navy-950: #0b1a33;
+  --color-navy-900: #10264a;
+  --color-navy-800: #1a3566;
+  --color-navy-700: #274a85;
+  --color-navy-100: #e6ecf6;
+  --color-navy-50: #f2f5fa;
+  --color-gold-500: #b58a2a;
+  --color-gold-400: #d1a94b;
+  --color-gold-100: #f6edd6;
+  --color-ink: #1b2433;
+  --color-muted: #566074;
+  /* 외부 폰트 없이(오프라인·빠른 로딩) 시스템에 설치된 명조/고딕 계열을 사용한다. */
+  --font-serif:
+    'Noto Serif KR', 'Nanum Myeongjo', 'Apple SD Gothic Neo', Georgia, 'Times New Roman', serif;
+  --font-sans:
+    'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #f6f7fa;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  /* 키보드 포커스가 항상 눈에 띄도록 전역 포커스 링을 지정한다(접근성). */
+  :focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

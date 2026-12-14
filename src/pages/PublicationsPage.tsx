@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
 import { publicationTypeLabel } from '../components/labels'
 import { PublicationCard } from '../components/PublicationCard'
@@ -17,7 +18,7 @@ function matchesQuery(pub: Publication, query: string): boolean {
   return [pub.title, ...pub.authors, ...pub.keywords].some((s) => s.toLowerCase().includes(q))
 }
 
-const selectClass = 'mt-1 w-full rounded border border-slate-400 bg-white p-2 text-sm'
+const selectClass = 'mt-1 w-full rounded-md border border-slate-300 bg-white p-2 text-sm'
 
 export function PublicationsPage() {
   useDocumentTitle('논문')
@@ -49,16 +50,20 @@ export function PublicationsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">논문</h1>
+      <PageHeader
+        eyebrow="Publications"
+        title="논문"
+        description="학술지·학술대회·저서 실적입니다. 제목을 누르면 초록, APA 인용, 토론으로 이동합니다."
+      />
       <AsyncBoundary loading={loading} error={error}>
         <form
           role="search"
           aria-label="논문 검색 및 필터"
           onSubmit={(e) => e.preventDefault()}
-          className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3"
         >
-          <div className="sm:col-span-2 lg:col-span-4">
-            <label htmlFor="pub-search" className="text-sm font-medium">
+          <div className="sm:col-span-3">
+            <label htmlFor="pub-search" className="text-sm font-medium text-navy-900">
               검색 (제목·저자·키워드)
             </label>
             <input
@@ -66,11 +71,11 @@ export function PublicationsPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="mt-1 w-full rounded border border-slate-400 p-2 text-sm"
+              className="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="pub-year" className="text-sm font-medium">
+            <label htmlFor="pub-year" className="text-sm font-medium text-navy-900">
               연도
             </label>
             <select
@@ -88,7 +93,7 @@ export function PublicationsPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="pub-type" className="text-sm font-medium">
+            <label htmlFor="pub-type" className="text-sm font-medium text-navy-900">
               유형
             </label>
             <select
@@ -106,7 +111,7 @@ export function PublicationsPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="pub-indexing" className="text-sm font-medium">
+            <label htmlFor="pub-indexing" className="text-sm font-medium text-navy-900">
               색인
             </label>
             <select
@@ -125,10 +130,10 @@ export function PublicationsPage() {
           </div>
         </form>
 
-        <p role="status" className="mt-4 text-sm text-slate-600">
+        <p role="status" className="mt-6 text-sm font-medium text-muted">
           {filtered.length}편
         </p>
-        <div className="mt-2 space-y-3">
+        <div className="mt-3 space-y-3">
           {filtered.map((p) => (
             <PublicationCard key={p.id} pub={p} />
           ))}

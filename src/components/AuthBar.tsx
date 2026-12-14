@@ -7,17 +7,17 @@ export function AuthBar() {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       {isDemo && (
-        <span className="rounded bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900">
+        <span className="rounded-md bg-gold-100 px-2 py-1 text-xs font-medium text-[#7a5a14]">
           데모 모드 · 실제 인증 아님
         </span>
       )}
       {user ? (
         <>
-          <span>{user.displayName}</span>
+          <span className="font-medium text-navy-900">{user.displayName}</span>
           <button
             type="button"
             onClick={() => void signOut()}
-            className="rounded border border-slate-400 px-3 py-1.5 hover:bg-slate-100"
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-slate-700 transition-colors hover:bg-slate-100"
           >
             로그아웃
           </button>
@@ -26,7 +26,7 @@ export function AuthBar() {
         <button
           type="button"
           onClick={() => void signIn()}
-          className="rounded bg-blue-900 px-3 py-1.5 font-medium text-white hover:bg-blue-800"
+          className="rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white transition-colors hover:bg-navy-700"
         >
           데모 사용자로 로그인
         </button>

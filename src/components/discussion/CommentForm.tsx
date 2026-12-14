@@ -41,13 +41,13 @@ export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, o
         onChange={(e) => setBody(e.target.value)}
         maxLength={COMMENT_MAX_LENGTH}
         rows={4}
-        className="w-full rounded border border-slate-400 p-2 text-sm"
+        className="w-full rounded-md border border-slate-300 p-2 text-sm"
       />
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="submit"
           disabled={busy || body.trim().length === 0}
-          className="rounded bg-blue-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="rounded-md bg-navy-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-navy-700 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
           {submitLabel}
         </button>
@@ -55,7 +55,7 @@ export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, o
           <button
             type="button"
             onClick={onCancel}
-            className="rounded border border-slate-400 px-3 py-1.5 text-sm hover:bg-slate-100"
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100"
           >
             취소
           </button>

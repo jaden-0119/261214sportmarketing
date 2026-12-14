@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { AsyncBoundary } from '../components/AsyncBoundary'
 import { DiscussionSection } from '../components/discussion/DiscussionSection'
 import { projectStatusLabel } from '../components/labels'
+import { SectionHeading } from '../components/SectionHeading'
 import { Tag } from '../components/Tag'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -31,45 +32,43 @@ export function ProjectDetailPage() {
     <AsyncBoundary loading={loading} error={error}>
       {data && (
         <article>
-          <Link to="/projects" className="text-sm text-blue-800 underline">
+          <Link to="/projects" className="text-sm text-navy-700 underline">
             ← 프로젝트 목록
           </Link>
-          <h1 className="mt-3 text-2xl font-bold">{data.project.title}</h1>
+          <h1 className="mt-4 text-2xl font-bold leading-snug text-navy-900 sm:text-3xl">
+            {data.project.title}
+          </h1>
           <div className="mt-2">
             <Tag tone={data.project.status === 'ongoing' ? 'amber' : 'slate'}>
               {projectStatusLabel[data.project.status]}
             </Tag>
           </div>
 
-          <section aria-labelledby="overview-heading" className="mt-6">
-            <h2 id="overview-heading" className="text-lg font-bold">
-              개요
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed">{data.project.summary}</p>
+          <section aria-labelledby="overview-heading" className="mt-10">
+            <SectionHeading id="overview-heading">개요</SectionHeading>
+            <p className="mt-4 text-[15px] leading-7">{data.project.summary}</p>
           </section>
 
-          <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="font-semibold">기간</dt>
+          <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
+            <dt className="font-semibold text-muted">기간</dt>
             <dd>
               {formatYearMonth(data.project.startDate)} ~ {formatYearMonth(data.project.endDate)}
             </dd>
-            <dt className="font-semibold">지원 기관</dt>
+            <dt className="font-semibold text-muted">지원 기관</dt>
             <dd>{data.project.funder}</dd>
-            <dt className="font-semibold">참여자</dt>
+            <dt className="font-semibold text-muted">참여자</dt>
             <dd>{data.project.members.join(', ')}</dd>
           </dl>
 
-          <section aria-labelledby="related-heading" className="mt-6">
-            <h2 id="related-heading" className="text-lg font-bold">
-              관련 논문
-            </h2>
+          <section aria-labelledby="related-heading" className="mt-10">
+            <SectionHeading id="related-heading">관련 논문</SectionHeading>
             {data.related.length === 0 ? (
               <p className="mt-2 text-sm text-slate-600">연결된 논문이 없습니다.</p>
             ) : (
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {data.related.map((p) => (
                   <li key={p.id}>
-                    <Link to={`/publications/${p.id}`} className="text-blue-800 underline">
+                    <Link to={`/publications/${p.id}`} className="text-navy-700 underline">
                       {p.title}
                     </Link>
                   </li>

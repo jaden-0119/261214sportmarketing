@@ -1,6 +1,8 @@
 import { useCallback } from 'react'
+import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
 import { projectStatusLabel } from '../components/labels'
+import { SectionHeading } from '../components/SectionHeading'
 import { ProjectCard } from '../components/ProjectCard'
 import type { ProjectStatus } from '../data/types'
 import { useAsync } from '../hooks/useAsync'
@@ -17,16 +19,20 @@ export function ProjectsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">연구 프로젝트</h1>
+      <PageHeader
+        eyebrow="Research Projects"
+        title="연구 프로젝트"
+        description="진행 중이거나 완료한 연구 과제입니다."
+      />
       <AsyncBoundary loading={loading} error={error}>
         {STATUSES.map((status) => {
           const items = (data ?? []).filter((p) => p.status === status)
           return (
-            <section key={status} aria-labelledby={`status-${status}`} className="mt-6">
-              <h2 id={`status-${status}`} className="text-lg font-bold">
+            <section key={status} aria-labelledby={`status-${status}`} className="mt-10 first:mt-0">
+              <SectionHeading id={`status-${status}`}>
                 {projectStatusLabel[status]} ({items.length})
-              </h2>
-              <div className="mt-3 space-y-3">
+              </SectionHeading>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {items.map((p) => (
                   <ProjectCard key={p.id} project={p} />
                 ))}

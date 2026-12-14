@@ -1,5 +1,7 @@
 import { useCallback } from 'react'
+import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
+import { SectionHeading } from '../components/SectionHeading'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
@@ -12,15 +14,13 @@ export function AboutPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">연구실 소개</h1>
+      <PageHeader eyebrow="About the Lab" title="연구실 소개" />
       <AsyncBoundary loading={loading} error={error}>
         {profile && (
-          <div className="mt-4 space-y-8">
+          <div className="space-y-10">
             <section aria-labelledby="lab-heading">
-              <h2 id="lab-heading" className="text-lg font-bold">
-                {profile.lab.name}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed">{profile.lab.description}</p>
+              <SectionHeading id="lab-heading">{profile.lab.name}</SectionHeading>
+              <p className="mt-4 text-[15px] leading-7">{profile.lab.description}</p>
               {profile.lab.notes.length > 0 && (
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
                   {profile.lab.notes.map((n) => (
@@ -30,28 +30,26 @@ export function AboutPage() {
               )}
             </section>
             <section aria-labelledby="contact-heading">
-              <h2 id="contact-heading" className="text-lg font-bold">
-                연락처
-              </h2>
-              <dl className="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
-                <dt className="font-semibold">담당 교수</dt>
+              <SectionHeading id="contact-heading">연락처</SectionHeading>
+              <dl className="mt-4 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
+                <dt className="font-semibold text-muted">담당 교수</dt>
                 <dd>
                   {profile.name} ({profile.affiliation})
                 </dd>
-                <dt className="font-semibold">이메일</dt>
+                <dt className="font-semibold text-muted">이메일</dt>
                 <dd>
-                  <a className="text-blue-800 underline" href={`mailto:${profile.email}`}>
+                  <a className="text-navy-700 underline" href={`mailto:${profile.email}`}>
                     {profile.email}
                   </a>
                 </dd>
-                <dt className="font-semibold">위치</dt>
+                <dt className="font-semibold text-muted">위치</dt>
                 <dd>{profile.lab.address}</dd>
                 {profile.links.website && (
                   <>
-                    <dt className="font-semibold">웹사이트</dt>
+                    <dt className="font-semibold text-muted">웹사이트</dt>
                     <dd>
                       <a
-                        className="text-blue-800 underline"
+                        className="text-navy-700 underline"
                         href={profile.links.website}
                         target="_blank"
                         rel="noopener noreferrer"
