@@ -11,7 +11,7 @@ describe('CvPage', () => {
       </MemoryRouter>,
     )
     expect(await screen.findByRole('heading', { name: '학력' })).toBeInTheDocument()
-    expect(screen.getByText('계명대학교 스포츠마케팅학과 조교수')).toBeInTheDocument()
+    expect(screen.getByText('계명대학교 체육대학 스포츠마케팅학과 조교수')).toBeInTheDocument()
     expect(screen.getByText('태권도 5단')).toBeInTheDocument()
   })
 })

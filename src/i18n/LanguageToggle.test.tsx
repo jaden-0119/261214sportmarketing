@@ -30,7 +30,7 @@ describe('언어 전환', () => {
 
   it('프로필 데이터는 언어에 따라 이름·직위가 바뀐다', () => {
     expect(localizeProfile(profile, 'ko').name).toBe('정권혁')
-    expect(localizeProfile(profile, 'ko').affiliation).toBe('계명대학교 스포츠마케팅학과')
+    expect(localizeProfile(profile, 'ko').affiliation).toBe('계명대학교 체육대학 스포츠마케팅학과')
     expect(localizeProfile(profile, 'en').title).toBe('Assistant Professor')
   })
 })

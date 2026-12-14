@@ -10,7 +10,7 @@ import { cvEn, cvKo } from './cv'
 export const profile: ResearcherProfile = {
   name: '정권혁',
   title: '조교수',
-  affiliation: '계명대학교 스포츠마케팅학과',
+  affiliation: '계명대학교 체육대학 스포츠마케팅학과',
   bio: '스포츠 소비자는 무엇을 느끼고, 왜 그렇게 행동하는가를 연구합니다.',
   interests: [
     '스포츠 소비자의 심리와 의사결정',
@@ -31,7 +31,7 @@ export const profile: ResearcherProfile = {
     '주요 연구 관심 분야는 스포츠 소비자의 심리적 특성과 의사결정 과정, 스포츠 브랜드 및 마케팅 전략, 스포츠 조직의 관리와 행동, 디지털 기술 수용 및 스포츠산업의 혁신이다.',
     '특히 소비자행동이론과 기술수용모형, 행동과학적 접근을 활용하여 스포츠 소비자의 태도 형성과 행동의도, 소비 의사결정의 구조적 관계를 분석하는 데 관심을 두고 있다.',
     '또한 양적 연구방법론을 기반으로 구조방정식모형(SEM), 다변량분석(MANOVA), 매개 및 조절효과 분석 등 다양한 통계적 분석기법을 활용하여 스포츠산업의 현상을 실증적으로 규명하고 있다.',
-    '현재 계명대학교 스포츠마케팅학과에서 연구 및 교육 활동을 수행하고 있으며, 국내외 학술활동과 학술지 편집 활동을 통해 스포츠경영 및 스포츠마케팅 분야의 학문적 발전에 기여하고 있다.',
+    '현재 계명대학교 체육대학 스포츠마케팅학과에서 연구 및 교육 활동을 수행하고 있으며, 국내외 학술활동과 학술지 편집 활동을 통해 스포츠경영 및 스포츠마케팅 분야의 학문적 발전에 기여하고 있다.',
   ],
   email: 'jadenjeong@kmu.ac.kr',
   photoURL: '/profile.jpg',
@@ -62,7 +62,8 @@ export const profile: ResearcherProfile = {
       cv: cvEn,
       name: 'Kwon-Hyuk Jeong',
       title: 'Assistant Professor',
-      affiliation: 'Department of Sports Marketing, Keimyung University',
+      affiliation:
+        'Department of Sports Marketing, College of Physical Education, Keimyung University',
       bio: 'I study what sport consumers feel and why they behave the way they do.',
       interests: [
         'Psychological characteristics and decision-making of sport consumers',
@@ -101,7 +102,7 @@ export const profile: ResearcherProfile = {
         'His main research interests are the psychological characteristics and decision-making processes of sport consumers, sport brand and marketing strategy, management and behavior in sport organizations, digital technology acceptance, and innovation in the sport industry.',
         'He is particularly interested in analyzing the structural relationships among attitude formation, behavioral intention, and consumption decision-making of sport consumers, drawing on consumer behavior theory, technology acceptance models, and behavioral science approaches.',
         'Based on quantitative research methodology, he empirically examines phenomena in the sport industry using a range of statistical techniques, including structural equation modeling (SEM), multivariate analysis of variance (MANOVA), and mediation and moderation analyses.',
-        'He currently conducts research and teaching in the Department of Sports Marketing at Keimyung University, and contributes to the academic development of sport management and sport marketing through scholarly activities in Korea and abroad and through journal editorial work.',
+        'He currently conducts research and teaching in the Department of Sports Marketing, College of Physical Education, at Keimyung University, and contributes to the academic development of sport management and sport marketing through scholarly activities in Korea and abroad and through journal editorial work.',
       ],
       lab: {
         name: 'Sport Consumer Behavioral Science Lab',

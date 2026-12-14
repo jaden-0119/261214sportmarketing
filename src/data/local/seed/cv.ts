@@ -32,7 +32,7 @@ export const cvKo: CvSection[] = [
     groups: [
       {
         entries: [
-          { text: '계명대학교 스포츠마케팅학과 조교수' },
+          { text: '계명대학교 체육대학 스포츠마케팅학과 조교수' },
           { text: '경희대학교 강사' },
           { text: '한경국립대학교 강사' },
           { text: '협성대학교 객원교수' },
