@@ -95,17 +95,19 @@ export function PublicationDetailPage() {
             )}
           </dl>
 
-          <section aria-labelledby="abstract-heading" className="mt-10">
-            <SectionHeading id="abstract-heading">{t('pub.abstract')}</SectionHeading>
-            <p className="mt-4 text-[15px] leading-7">{pub.abstract}</p>
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t('pub.keywords')}>
-              {pub.keywords.map((k) => (
-                <li key={k}>
-                  <Tag>{k}</Tag>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {(pub.abstract || pub.keywords.length > 0) && (
+            <section aria-labelledby="abstract-heading" className="mt-10">
+              <SectionHeading id="abstract-heading">{t('pub.abstract')}</SectionHeading>
+              <p className="mt-4 text-[15px] leading-7">{pub.abstract}</p>
+              <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t('pub.keywords')}>
+                {pub.keywords.map((k) => (
+                  <li key={k}>
+                    <Tag>{k}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section aria-labelledby="cite-heading" className="mt-10">
             <SectionHeading id="cite-heading">{t('pub.cite')}</SectionHeading>

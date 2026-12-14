@@ -17,7 +17,7 @@ function setup() {
   }
   render(
     <ServicesProvider value={services}>
-      <DiscussionSection targetType="publication" targetId="sample-pub-1" />
+      <DiscussionSection targetType="publication" targetId="pub-01" />
     </ServicesProvider>,
   )
   return { auth }

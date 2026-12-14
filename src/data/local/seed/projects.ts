@@ -17,7 +17,7 @@ export const projects: Project[] = [
     endDate: '2027-02',
     funder: '샘플연구재단 (가상)',
     members: ['연구책임자 (샘플)', '김샘플 (박사과정)', '이예시 (석사과정)'],
-    relatedPublicationIds: ['sample-pub-1', 'sample-pub-3'],
+    relatedPublicationIds: [],
     createdAt: stamp,
     updatedAt: stamp,
     i18n: {
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     endDate: '2026-08',
     funder: '샘플지역진흥원 (가상)',
     members: ['연구책임자 (샘플)', '박데모 (박사과정)'],
-    relatedPublicationIds: ['sample-pub-4'],
+    relatedPublicationIds: [],
     createdAt: stamp,
     updatedAt: stamp,
     i18n: {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     endDate: '2024-03',
     funder: '샘플체육진흥기관 (가상)',
     members: ['연구책임자 (샘플)', '김샘플 (석사과정)'],
-    relatedPublicationIds: ['sample-pub-2'],
+    relatedPublicationIds: [],
     createdAt: stamp,
     updatedAt: stamp,
     i18n: {
