@@ -4,7 +4,7 @@
  * {이름} 형태의 자리표시자는 t('키', { 이름: 값 })으로 채운다.
  */
 export const ko = {
-  brand: '스포츠 소비심리 연구실',
+  brand: '스포츠 소비 행동과학 연구실',
   'nav.main': '주 메뉴',
   'nav.home': '홈',
   'nav.publications': '논문',
@@ -12,7 +12,6 @@ export const ko = {
   'nav.about': '연구실 소개',
   'nav.cv': '약력',
   skip: '본문 바로가기',
-  'footer.sample': '현재 화면의 연구 프로젝트는 샘플 데이터입니다.',
   'lang.label': '언어 선택',
   'auth.demoBadge': '데모 모드 · 실제 인증 아님',
   'auth.demoSignIn': '데모 사용자로 로그인',
@@ -69,7 +68,7 @@ export const ko = {
   'home.statsLabel': '연구 실적 요약',
   'home.statPubs': '논문·저서',
   'home.statIndexed': 'SSCI/SCI 논문',
-  'home.ongoing': '진행 중 프로젝트',
+  'home.statKci': 'KCI 논문',
   'home.recent': '최근 논문',
   'pubs.eyebrow': 'Publications',
   'pubs.title': '논문',
@@ -99,6 +98,7 @@ export const ko = {
   'projs.title': '연구 프로젝트',
   'projs.desc': '진행 중이거나 완료한 연구 과제입니다.',
   'projs.none': '해당하는 프로젝트가 없습니다.',
+  'projs.empty': '현재 등록된 연구 프로젝트가 없습니다.',
   'proj.back': '← 프로젝트 목록',
   'proj.overview': '개요',
   'proj.period': '기간',
@@ -125,7 +125,7 @@ export const ko = {
 export type MessageKey = keyof typeof ko
 
 export const en: Record<MessageKey, string> = {
-  brand: 'Sport Consumer Psychology Lab',
+  brand: 'Sport Consumer Behavioral Science Lab',
   'nav.main': 'Main menu',
   'nav.home': 'Home',
   'nav.publications': 'Publications',
@@ -133,7 +133,6 @@ export const en: Record<MessageKey, string> = {
   'nav.about': 'About the Lab',
   'nav.cv': 'CV',
   skip: 'Skip to main content',
-  'footer.sample': 'The research projects shown here are sample data.',
   'lang.label': 'Select language',
   'auth.demoBadge': 'Demo mode · not real authentication',
   'auth.demoSignIn': 'Sign in as demo user',
@@ -191,7 +190,7 @@ export const en: Record<MessageKey, string> = {
   'home.statsLabel': 'Research summary',
   'home.statPubs': 'Publications & books',
   'home.statIndexed': 'SSCI/SCI papers',
-  'home.ongoing': 'Ongoing projects',
+  'home.statKci': 'KCI papers',
   'home.recent': 'Recent publications',
   'pubs.eyebrow': 'Publications',
   'pubs.title': 'Publications',
@@ -221,6 +220,7 @@ export const en: Record<MessageKey, string> = {
   'projs.title': 'Research Projects',
   'projs.desc': 'Ongoing and completed research projects.',
   'projs.none': 'No projects in this category.',
+  'projs.empty': 'There are no research projects at present.',
   'proj.back': '← All projects',
   'proj.overview': 'Overview',
   'proj.period': 'Period',

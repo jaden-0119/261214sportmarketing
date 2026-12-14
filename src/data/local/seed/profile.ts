@@ -26,7 +26,7 @@ export const profile: ResearcherProfile = {
     website: '',
   },
   lab: {
-    name: '스포츠 소비심리 연구실',
+    name: '스포츠 소비 행동과학 연구실',
     description:
       '스포츠 소비자의 심리와 행동을 데이터에 기반해 분석하는 연구실입니다. 이 소개문은 임시 문구이므로 실제 연구실 설명으로 바꿔 주세요.',
     address: '대구광역시 달서구 달구벌대로 1095, 계명대학교 체육관 108호',
@@ -51,7 +51,7 @@ export const profile: ResearcherProfile = {
         'Sport marketing',
       ],
       lab: {
-        name: 'Sport Consumer Psychology Lab',
+        name: 'Sport Consumer Behavioral Science Lab',
         description:
           'We analyze the psychology and behavior of sport consumers using data. This description is a placeholder; please replace it with the actual lab description.',
         address:

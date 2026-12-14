@@ -34,12 +34,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5">
           <Link to="/" className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-km-blue-900 font-serif text-sm font-bold text-km-red-light"
-            >
-              SC
-            </span>
+            <img src="/logo.svg" alt="" aria-hidden="true" className="h-9 w-9 rounded-md" />
             <span className="font-serif text-lg font-bold text-km-blue-900">{t('brand')}</span>
           </Link>
           <div className="flex flex-wrap items-center gap-3">
@@ -83,7 +78,6 @@ export function Layout() {
       <footer className="border-t-4 border-km-red bg-km-blue-950 text-sm text-slate-300">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-serif text-base font-semibold text-white">{t('brand')}</p>
-          <p className="text-slate-400">{t('footer.sample')}</p>
         </div>
       </footer>
     </div>

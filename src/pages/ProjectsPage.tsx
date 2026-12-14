@@ -27,7 +27,13 @@ export function ProjectsPage() {
         description={t('projs.desc')}
       />
       <AsyncBoundary loading={loading} error={error}>
+        {data && data.length === 0 && (
+          <p className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">
+            {t('projs.empty')}
+          </p>
+        )}
         {STATUSES.map((status) => {
+          if (data && data.length === 0) return null
           const items = (data ?? []).filter((p) => p.status === status)
           return (
             <section key={status} aria-labelledby={`status-${status}`} className="mt-10 first:mt-0">

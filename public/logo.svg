@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="SCBS Lab">
+  <title>SCBS Lab</title>
+  <rect width="120" height="120" rx="22" fill="#034ea2"/>
+  <path d="M0 96h120v2a22 22 0 0 1-22 22H22A22 22 0 0 1 0 98z" fill="#e23d3f"/>
+  <text x="60" y="64" text-anchor="middle" font-family="'Noto Serif KR','Georgia','Times New Roman',serif" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="1">SCBS</text>
+  <text x="60" y="84" text-anchor="middle" font-family="'Pretendard','Noto Sans KR','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#fac8cc" letter-spacing="4">LAB</text>
+</svg>

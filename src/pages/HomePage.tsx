@@ -1,7 +1,6 @@
 import { useCallback } from 'react'
 import { Link } from 'react-router'
 import { AsyncBoundary } from '../components/AsyncBoundary'
-import { ProjectCard } from '../components/ProjectCard'
 import { PublicationCard } from '../components/PublicationCard'
 import { SectionHeading } from '../components/SectionHeading'
 import { useAsync } from '../hooks/useAsync'
@@ -117,7 +116,10 @@ export function HomePage() {
                     p.indexing.some((i) => i === 'SSCI' || i === 'SCI'),
                   ).length,
                 ],
-                [t('home.ongoing'), data.projects.filter((p) => p.status === 'ongoing').length],
+                [
+                  t('home.statKci'),
+                  data.publications.filter((p) => p.indexing.includes('KCI')).length,
+                ],
               ].map(([label, value]) => (
                 <div key={label} className="py-5 text-center">
                   <dd className="font-serif text-3xl font-bold text-km-blue-900">{value}</dd>
@@ -143,26 +145,6 @@ export function HomePage() {
                 {data.publications.slice(0, 3).map((p) => (
                   <PublicationCard key={p.id} pub={p} />
                 ))}
-              </div>
-            </section>
-
-            <section aria-labelledby="ongoing-heading">
-              <SectionHeading
-                id="ongoing-heading"
-                aside={
-                  <Link to="/projects" className="font-medium text-km-blue-900 hover:underline">
-                    {t('common.viewAll')}
-                  </Link>
-                }
-              >
-                {t('home.ongoing')}
-              </SectionHeading>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {data.projects
-                  .filter((p) => p.status === 'ongoing')
-                  .map((p) => (
-                    <ProjectCard key={p.id} project={p} />
-                  ))}
               </div>
             </section>
           </div>

@@ -17,10 +17,10 @@ describe('언어 전환', () => {
         </MemoryRouter>
       </LanguageProvider>,
     )
-    expect(screen.getAllByText('스포츠 소비심리 연구실').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('스포츠 소비 행동과학 연구실').length).toBeGreaterThan(0)
 
     await user.click(screen.getByRole('button', { name: 'English' }))
-    expect(screen.getAllByText('Sport Consumer Psychology Lab').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Sport Consumer Behavioral Science Lab').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Publications' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
 
