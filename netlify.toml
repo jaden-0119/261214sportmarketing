@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 / Vitest 5 가 Node 22 이상을 요구하므로 22로 지정합니다.
+  NODE_VERSION = "22"
+
+# SPA 새로고침 시 404 방지: 어떤 주소로 들어와도 index.html을 보여 주고 React Router가 화면을 정합니다.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
