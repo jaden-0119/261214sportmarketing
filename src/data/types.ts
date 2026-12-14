@@ -10,7 +10,7 @@
 export type ISODateString = string
 
 /** 논문 유형: 학술지 / 학술대회 / 저서 */
-export type PublicationType = 'journal' | 'conference' | 'book'
+export type PublicationType = 'journal' | 'conference' | 'book' | 'thesis'
 
 /** 색인 구분 */
 export type Indexing = 'SSCI' | 'SCI' | 'SCOPUS' | 'KCI'

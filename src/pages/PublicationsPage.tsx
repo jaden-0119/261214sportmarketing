@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
-import { publicationTypeKey } from '../components/labels'
 import { PublicationCard } from '../components/PublicationCard'
-import type { Indexing, Publication, PublicationType } from '../data/types'
+import { useSearchParams } from 'react-router'
+import { CategoryTabs } from '../components/CategoryTabs'
+import type { Publication } from '../data/types'
+import { matchesCategory, parsePubCategory } from '../lib/pubCategory'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
 import { useI18n } from '../i18n/useI18n'
 import { useCallback } from 'react'
-
-const INDEXING_OPTIONS: Indexing[] = ['SSCI', 'SCI', 'SCOPUS', 'KCI']
 
 /** 제목·저자·키워드에 검색어가 포함되는지(대소문자 무시) */
 function matchesQuery(pub: Publication, query: string): boolean {
@@ -30,8 +30,8 @@ export function PublicationsPage() {
 
   const [query, setQuery] = useState('')
   const [year, setYear] = useState('')
-  const [type, setType] = useState<PublicationType | ''>('')
-  const [indexing, setIndexing] = useState<Indexing | ''>('')
+  const [params] = useSearchParams()
+  const cat = parsePubCategory(params.get('cat'))
 
   const years = useMemo(
     () => [...new Set((data ?? []).map((p) => p.year))].sort((a, b) => b - a),
@@ -42,12 +42,9 @@ export function PublicationsPage() {
     () =>
       (data ?? []).filter(
         (p) =>
-          matchesQuery(p, query) &&
-          (!year || p.year === Number(year)) &&
-          (!type || p.type === type) &&
-          (!indexing || p.indexing.includes(indexing)),
+          matchesQuery(p, query) && (!year || p.year === Number(year)) && matchesCategory(p, cat),
       ),
-    [data, query, year, type, indexing],
+    [data, query, year, cat],
   )
 
   return (
@@ -57,14 +54,15 @@ export function PublicationsPage() {
         title={t('pubs.title')}
         description={t('pubs.desc')}
       />
+      <CategoryTabs active={cat} />
       <AsyncBoundary loading={loading} error={error}>
         <form
           role="search"
           aria-label={t('pubs.filterLabel')}
           onSubmit={(e) => e.preventDefault()}
-          className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3"
+          className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2"
         >
-          <div className="sm:col-span-3">
+          <div className="sm:col-span-2">
             <label htmlFor="pub-search" className="text-sm font-medium text-km-blue-900">
               {t('pubs.search')}
             </label>
@@ -90,42 +88,6 @@ export function PublicationsPage() {
               {years.map((y) => (
                 <option key={y} value={y}>
                   {y}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="pub-type" className="text-sm font-medium text-km-blue-900">
-              {t('pubs.type')}
-            </label>
-            <select
-              id="pub-type"
-              value={type}
-              onChange={(e) => setType(e.target.value as PublicationType | '')}
-              className={selectClass}
-            >
-              <option value="">{t('pubs.all')}</option>
-              {(Object.keys(publicationTypeKey) as PublicationType[]).map((ty) => (
-                <option key={ty} value={ty}>
-                  {t(publicationTypeKey[ty])}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="pub-indexing" className="text-sm font-medium text-km-blue-900">
-              {t('pubs.indexing')}
-            </label>
-            <select
-              id="pub-indexing"
-              value={indexing}
-              onChange={(e) => setIndexing(e.target.value as Indexing | '')}
-              className={selectClass}
-            >
-              <option value="">{t('pubs.all')}</option>
-              {INDEXING_OPTIONS.map((i) => (
-                <option key={i} value={i}>
-                  {i}
                 </option>
               ))}
             </select>

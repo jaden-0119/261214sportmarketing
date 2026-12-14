@@ -6,6 +6,7 @@ export const publicationTypeKey: Record<Publication['type'], MessageKey> = {
   journal: 'pubType.journal',
   conference: 'pubType.conference',
   book: 'pubType.book',
+  thesis: 'pubType.thesis',
 }
 
 export const projectStatusKey: Record<Project['status'], MessageKey> = {
