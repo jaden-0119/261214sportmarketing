@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
 import { AsyncBoundary } from '../components/AsyncBoundary'
-import { publicationTypeLabel } from '../components/labels'
+import { publicationTypeKey } from '../components/labels'
 import { PublicationCard } from '../components/PublicationCard'
 import type { Indexing, Publication, PublicationType } from '../data/types'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
+import { useI18n } from '../i18n/useI18n'
 import { useCallback } from 'react'
 
 const INDEXING_OPTIONS: Indexing[] = ['SSCI', 'SCI', 'SCOPUS', 'KCI']
@@ -21,8 +22,9 @@ function matchesQuery(pub: Publication, query: string): boolean {
 const selectClass = 'mt-1 w-full rounded-md border border-slate-300 bg-white p-2 text-sm'
 
 export function PublicationsPage() {
-  useDocumentTitle('논문')
   const { portfolio } = useServices()
+  const { t } = useI18n()
+  useDocumentTitle(t('nav.publications'))
   const load = useCallback(() => portfolio.listPublications(), [portfolio])
   const { data, loading, error } = useAsync(load)
 
@@ -51,20 +53,20 @@ export function PublicationsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Publications"
-        title="논문"
-        description="학술지·학술대회·저서 실적입니다. 제목을 누르면 초록, APA 인용, 토론으로 이동합니다."
+        eyebrow={t('pubs.eyebrow')}
+        title={t('pubs.title')}
+        description={t('pubs.desc')}
       />
       <AsyncBoundary loading={loading} error={error}>
         <form
           role="search"
-          aria-label="논문 검색 및 필터"
+          aria-label={t('pubs.filterLabel')}
           onSubmit={(e) => e.preventDefault()}
           className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3"
         >
           <div className="sm:col-span-3">
             <label htmlFor="pub-search" className="text-sm font-medium text-navy-900">
-              검색 (제목·저자·키워드)
+              {t('pubs.search')}
             </label>
             <input
               id="pub-search"
@@ -76,7 +78,7 @@ export function PublicationsPage() {
           </div>
           <div>
             <label htmlFor="pub-year" className="text-sm font-medium text-navy-900">
-              연도
+              {t('pubs.year')}
             </label>
             <select
               id="pub-year"
@@ -84,7 +86,7 @@ export function PublicationsPage() {
               onChange={(e) => setYear(e.target.value)}
               className={selectClass}
             >
-              <option value="">전체</option>
+              <option value="">{t('pubs.all')}</option>
               {years.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -94,7 +96,7 @@ export function PublicationsPage() {
           </div>
           <div>
             <label htmlFor="pub-type" className="text-sm font-medium text-navy-900">
-              유형
+              {t('pubs.type')}
             </label>
             <select
               id="pub-type"
@@ -102,17 +104,17 @@ export function PublicationsPage() {
               onChange={(e) => setType(e.target.value as PublicationType | '')}
               className={selectClass}
             >
-              <option value="">전체</option>
-              {(Object.keys(publicationTypeLabel) as PublicationType[]).map((t) => (
-                <option key={t} value={t}>
-                  {publicationTypeLabel[t]}
+              <option value="">{t('pubs.all')}</option>
+              {(Object.keys(publicationTypeKey) as PublicationType[]).map((ty) => (
+                <option key={ty} value={ty}>
+                  {t(publicationTypeKey[ty])}
                 </option>
               ))}
             </select>
           </div>
           <div>
             <label htmlFor="pub-indexing" className="text-sm font-medium text-navy-900">
-              색인
+              {t('pubs.indexing')}
             </label>
             <select
               id="pub-indexing"
@@ -120,7 +122,7 @@ export function PublicationsPage() {
               onChange={(e) => setIndexing(e.target.value as Indexing | '')}
               className={selectClass}
             >
-              <option value="">전체</option>
+              <option value="">{t('pubs.all')}</option>
               {INDEXING_OPTIONS.map((i) => (
                 <option key={i} value={i}>
                   {i}
@@ -131,13 +133,13 @@ export function PublicationsPage() {
         </form>
 
         <p role="status" className="mt-6 text-sm font-medium text-muted">
-          {filtered.length}편
+          {t('pubs.count', { n: filtered.length })}
         </p>
         <div className="mt-3 space-y-3">
           {filtered.map((p) => (
             <PublicationCard key={p.id} pub={p} />
           ))}
-          {filtered.length === 0 && <p className="text-slate-600">조건에 맞는 논문이 없습니다.</p>}
+          {filtered.length === 0 && <p className="text-slate-600">{t('pubs.none')}</p>}
         </div>
       </AsyncBoundary>
     </div>

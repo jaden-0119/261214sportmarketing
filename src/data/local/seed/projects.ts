@@ -16,10 +16,23 @@ export const projects: Project[] = [
     startDate: '2025-03',
     endDate: '2027-02',
     funder: '샘플연구재단 (가상)',
-    members: ['홍길동 (샘플, 연구책임자)', '김샘플 (박사과정)', '이예시 (석사과정)'],
+    members: ['연구책임자 (샘플)', '김샘플 (박사과정)', '이예시 (석사과정)'],
     relatedPublicationIds: ['sample-pub-1', 'sample-pub-3'],
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Effects of a Professional Sport Fan Engagement Platform',
+        summary:
+          'A fictitious sample project. It assumes a longitudinal study of how fan engagement through a club app and social media affects attendance and spending.',
+        funder: 'Sample Research Foundation (fictitious)',
+        members: [
+          'Principal investigator (sample)',
+          'Kim, Sample (Ph.D. student)',
+          'Lee, Example (M.A. student)',
+        ],
+      },
+    },
   },
   {
     id: 'sample-proj-2',
@@ -30,10 +43,19 @@ export const projects: Project[] = [
     startDate: '2024-09',
     endDate: '2026-08',
     funder: '샘플지역진흥원 (가상)',
-    members: ['홍길동 (샘플, 연구책임자)', '박데모 (박사과정)'],
+    members: ['연구책임자 (샘플)', '박데모 (박사과정)'],
     relatedPublicationIds: ['sample-pub-4'],
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Regional Economic and Brand Effects of Local Sport Events',
+        summary:
+          'A fictitious sample project. It assumes a study of how local sport events affect visitor spending and city brand image.',
+        funder: 'Sample Regional Development Agency (fictitious)',
+        members: ['Principal investigator (sample)', 'Park, Demo (Ph.D. student)'],
+      },
+    },
   },
   {
     id: 'sample-proj-3',
@@ -44,9 +66,18 @@ export const projects: Project[] = [
     startDate: '2022-04',
     endDate: '2024-03',
     funder: '샘플체육진흥기관 (가상)',
-    members: ['홍길동 (샘플, 연구책임자)', '김샘플 (석사과정)'],
+    members: ['연구책임자 (샘플)', '김샘플 (석사과정)'],
     relatedPublicationIds: ['sample-pub-2'],
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Developing Metrics for Sponsorship Effectiveness',
+        summary:
+          'A fictitious sample project assuming the development of a metric system for sponsorship return on investment. Included to check how completed projects are displayed.',
+        funder: 'Sample Sport Promotion Agency (fictitious)',
+        members: ['Principal investigator (sample)', 'Kim, Sample (M.A. student)'],
+      },
+    },
   },
 ]

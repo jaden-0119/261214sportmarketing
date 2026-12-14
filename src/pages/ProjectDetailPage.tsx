@@ -2,18 +2,20 @@ import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import { AsyncBoundary } from '../components/AsyncBoundary'
 import { DiscussionSection } from '../components/discussion/DiscussionSection'
-import { projectStatusLabel } from '../components/labels'
+import { projectStatusKey } from '../components/labels'
 import { SectionHeading } from '../components/SectionHeading'
 import { Tag } from '../components/Tag'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
+import { useI18n } from '../i18n/useI18n'
 import { formatYearMonth } from '../lib/date'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ProjectDetailPage() {
   const { id = '' } = useParams()
   const { portfolio } = useServices()
+  const { t } = useI18n()
   const load = useCallback(async () => {
     const project = await portfolio.getProject(id)
     if (!project) return null
@@ -33,37 +35,37 @@ export function ProjectDetailPage() {
       {data && (
         <article>
           <Link to="/projects" className="text-sm text-navy-700 underline">
-            ← 프로젝트 목록
+            {t('proj.back')}
           </Link>
           <h1 className="mt-4 text-2xl font-bold leading-snug text-navy-900 sm:text-3xl">
             {data.project.title}
           </h1>
           <div className="mt-2">
             <Tag tone={data.project.status === 'ongoing' ? 'amber' : 'slate'}>
-              {projectStatusLabel[data.project.status]}
+              {t(projectStatusKey[data.project.status])}
             </Tag>
           </div>
 
           <section aria-labelledby="overview-heading" className="mt-10">
-            <SectionHeading id="overview-heading">개요</SectionHeading>
+            <SectionHeading id="overview-heading">{t('proj.overview')}</SectionHeading>
             <p className="mt-4 text-[15px] leading-7">{data.project.summary}</p>
           </section>
 
           <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
-            <dt className="font-semibold text-muted">기간</dt>
+            <dt className="font-semibold text-muted">{t('proj.period')}</dt>
             <dd>
               {formatYearMonth(data.project.startDate)} ~ {formatYearMonth(data.project.endDate)}
             </dd>
-            <dt className="font-semibold text-muted">지원 기관</dt>
+            <dt className="font-semibold text-muted">{t('proj.funder')}</dt>
             <dd>{data.project.funder}</dd>
-            <dt className="font-semibold text-muted">참여자</dt>
+            <dt className="font-semibold text-muted">{t('proj.members')}</dt>
             <dd>{data.project.members.join(', ')}</dd>
           </dl>
 
           <section aria-labelledby="related-heading" className="mt-10">
-            <SectionHeading id="related-heading">관련 논문</SectionHeading>
+            <SectionHeading id="related-heading">{t('proj.related')}</SectionHeading>
             {data.related.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-600">연결된 논문이 없습니다.</p>
+              <p className="mt-2 text-sm text-slate-600">{t('proj.noRelated')}</p>
             ) : (
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                 {data.related.map((p) => (

@@ -29,6 +29,15 @@ export const publications: Publication[] = [
     featured: true,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          '[Sample] Effects of Professional Sport Fan Engagement on Season Ticket Repurchase Intention',
+        abstract:
+          'This sample abstract is fictitious text for layout checking. It illustrates a hypothetical study of fan engagement, team identification and season ticket repurchase intention; it does not report real findings.',
+        keywords: ['Fan engagement', 'Season tickets', 'Repurchase intention'],
+      },
+    },
   },
   {
     id: 'sample-pub-2',
@@ -48,6 +57,14 @@ export const publications: Publication[] = [
     featured: true,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Perceived Sponsorship Authenticity and Brand Attitude',
+        abstract:
+          'Fictitious sample abstract. It illustrates a hypothetical framework in which sponsorship authenticity shapes brand attitude.',
+        keywords: ['Sponsorship', 'Authenticity', 'Brand attitude'],
+      },
+    },
   },
   {
     id: 'sample-pub-3',
@@ -67,11 +84,19 @@ export const publications: Publication[] = [
     featured: true,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Esports Viewing Motives and Social Media Engagement Behavior',
+        abstract:
+          'Fictitious sample abstract. It illustrates a hypothetical study linking esports viewing motives to social media engagement.',
+        keywords: ['Esports', 'Viewing motives', 'Social media'],
+      },
+    },
   },
   {
     id: 'sample-pub-4',
     title: '[샘플] 지역 연고 구단의 지역사회 공헌 활동이 지역 주민 지지에 미치는 효과',
-    authors: ['홍길동', '김샘플'],
+    authors: ['박샘플', '김샘플'],
     year: 2023,
     venue: '샘플스포츠산업경영학회지',
     volume: '28',
@@ -86,6 +111,16 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: "[Sample] Effects of a Local Club's Community Contribution on Resident Support",
+        authors: ['Park, Sample', 'Kim, Sample'],
+        venue: 'Sample Journal of Sport Industry Management',
+        abstract:
+          "Fictitious sample abstract. It illustrates a hypothetical process in which perceived community contribution leads to residents' support for a club.",
+        keywords: ['Community contribution', 'Home region', 'Club support'],
+      },
+    },
   },
   {
     id: 'sample-pub-5',
@@ -102,6 +137,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          '[Sample] Digital App Experience and Continued Participation Among Recreational Sport Participants',
+        abstract: 'Fictitious sample abstract. Example text showing the conference-paper format.',
+        keywords: ['Digital app', 'Recreational sport', 'Continued participation'],
+      },
+    },
   },
   {
     id: 'sample-pub-6',
@@ -117,5 +160,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: '[Sample] Understanding Sport Marketing: Theory and Cases',
+        venue: 'Sample Publisher',
+        abstract:
+          'Fictitious sample book description, used to check how the book type is displayed.',
+        keywords: ['Sport marketing', 'Textbook'],
+      },
+    },
   },
 ]

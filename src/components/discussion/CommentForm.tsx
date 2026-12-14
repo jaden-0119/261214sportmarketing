@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { COMMENT_MAX_LENGTH } from '../../lib/commentRules'
+import { useI18n } from '../../i18n/useI18n'
 
 interface Props {
   label: string
@@ -12,6 +13,7 @@ interface Props {
 
 export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, onCancel }: Props) {
   const id = useId()
+  const { t } = useI18n()
   const [body, setBody] = useState(initialValue)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -24,7 +26,7 @@ export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, o
       await onSubmit(body)
       setBody('')
     } catch (err) {
-      setError(err instanceof Error ? err.message : '저장하지 못했습니다.')
+      setError(err instanceof Error ? err.message : t('comment.saveFailed'))
     } finally {
       setBusy(false)
     }
@@ -57,11 +59,11 @@ export function CommentForm({ label, submitLabel, initialValue = '', onSubmit, o
             onClick={onCancel}
             className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100"
           >
-            취소
+            {t('comment.cancel')}
           </button>
         )}
         <span className="ml-auto text-xs text-slate-600">
-          {body.length} / {COMMENT_MAX_LENGTH}자
+          {t('comment.chars', { n: body.length, max: COMMENT_MAX_LENGTH })}
         </span>
       </div>
       {error && (

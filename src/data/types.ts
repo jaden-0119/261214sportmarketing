@@ -42,6 +42,10 @@ export interface Publication {
   featured: boolean
   createdAt: ISODateString
   updatedAt: ISODateString
+  /** 영어 화면용 번역. 있는 항목만 덮어쓰고, 없으면 기본(한국어) 값을 그대로 쓴다. */
+  i18n?: {
+    en?: Partial<Pick<Publication, 'title' | 'authors' | 'venue' | 'abstract' | 'keywords'>>
+  }
 }
 
 export type ProjectStatus = 'ongoing' | 'completed'
@@ -60,6 +64,8 @@ export interface Project {
   relatedPublicationIds: string[]
   createdAt: ISODateString
   updatedAt: ISODateString
+  /** 영어 화면용 번역 (Publication.i18n과 같은 방식) */
+  i18n?: { en?: Partial<Pick<Project, 'title' | 'summary' | 'funder' | 'members'>> }
 }
 
 /** 교수(연구 책임자) 프로필. Firestore의 profile/main 문서에 해당한다. */
@@ -84,6 +90,8 @@ export interface ResearcherProfile {
     /** 연구실 구성원·모집 안내 등 자유 서술 */
     notes: string[]
   }
+  /** 영어 화면용 번역. 있는 항목만 덮어쓴다(lab은 통째로 교체). */
+  i18n?: { en?: Partial<Omit<ResearcherProfile, 'i18n'>> }
 }
 
 export type DiscussionTargetType = 'publication' | 'project'

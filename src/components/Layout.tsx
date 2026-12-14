@@ -1,16 +1,19 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { useI18n } from '../i18n/useI18n'
 import { AuthBar } from './AuthBar'
+import { LanguageToggle } from './LanguageToggle'
 
 const navItems = [
-  { to: '/', label: '홈', end: true },
-  { to: '/publications', label: '논문', end: false },
-  { to: '/projects', label: '연구 프로젝트', end: false },
-  { to: '/about', label: '연구실 소개', end: false },
-]
+  { to: '/', key: 'nav.home', end: true },
+  { to: '/publications', key: 'nav.publications', end: false },
+  { to: '/projects', key: 'nav.projects', end: false },
+  { to: '/about', key: 'nav.about', end: false },
+] as const
 
 export function Layout() {
   const { pathname } = useLocation()
+  const { t } = useI18n()
   const isHome = pathname === '/'
 
   // 페이지를 이동하면 맨 위로 스크롤한다.
@@ -24,7 +27,7 @@ export function Layout() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2"
       >
-        본문 바로가기
+        {t('skip')}
       </a>
 
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -34,12 +37,15 @@ export function Layout() {
               aria-hidden="true"
               className="flex h-8 w-8 items-center justify-center rounded-md bg-navy-900 font-serif text-sm font-bold text-gold-400"
             >
-              SM
+              SC
             </span>
-            <span className="font-serif text-lg font-bold text-navy-900">스포츠마케팅 연구실</span>
+            <span className="font-serif text-lg font-bold text-navy-900">{t('brand')}</span>
           </Link>
-          <AuthBar />
-          <nav aria-label="주 메뉴" className="order-last w-full sm:order-none sm:w-auto">
+          <div className="flex flex-wrap items-center gap-3">
+            <AuthBar />
+            <LanguageToggle />
+          </div>
+          <nav aria-label={t('nav.main')} className="order-last w-full sm:order-none sm:w-auto">
             <ul className="-mb-px flex gap-1 overflow-x-auto">
               {navItems.map((item) => (
                 <li key={item.to}>
@@ -54,7 +60,7 @@ export function Layout() {
                       }`
                     }
                   >
-                    {item.label}
+                    {t(item.key)}
                   </NavLink>
                 </li>
               ))}
@@ -75,11 +81,8 @@ export function Layout() {
 
       <footer className="bg-navy-950 text-sm text-slate-300">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-serif text-base font-semibold text-white">스포츠마케팅 연구실</p>
-          <p className="text-slate-400">
-            현재 화면의 논문·프로젝트는 모두 <strong className="text-gold-400">샘플 데이터</strong>
-            입니다.
-          </p>
+          <p className="font-serif text-base font-semibold text-white">{t('brand')}</p>
+          <p className="text-slate-400">{t('footer.sample')}</p>
         </div>
       </footer>
     </div>

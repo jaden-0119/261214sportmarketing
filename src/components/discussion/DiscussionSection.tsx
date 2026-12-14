@@ -3,6 +3,7 @@ import type { DiscussionTargetType } from '../../data/types'
 import { useAuth } from '../../hooks/useAuth'
 import { useComments } from '../../hooks/useComments'
 import { useServices } from '../../hooks/useServices'
+import { useI18n } from '../../i18n/useI18n'
 import { CommentForm } from './CommentForm'
 import { CommentItem } from './CommentItem'
 
@@ -14,6 +15,7 @@ interface Props {
 /** 논문/프로젝트 상세 페이지 하단의 토론 영역 */
 export function DiscussionSection({ targetType, targetId }: Props) {
   const { discussion } = useServices()
+  const { t } = useI18n()
   const { user, signIn, isDemo } = useAuth()
   const comments = useComments(targetType, targetId)
   const [actionError, setActionError] = useState('')
@@ -34,14 +36,14 @@ export function DiscussionSection({ targetType, targetId }: Props) {
     try {
       await action()
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : '처리하지 못했습니다.')
+      setActionError(err instanceof Error ? err.message : t('discussion.actionFailed'))
     }
   }
 
   return (
     <section aria-labelledby="discussion-heading" className="mt-14 border-t-2 border-navy-900 pt-8">
       <h2 id="discussion-heading" className="text-2xl font-bold text-navy-900">
-        토론{' '}
+        {t('discussion.title')}{' '}
         <span className="text-base font-normal text-slate-600">
           ({comments.filter((c) => !c.deleted).length})
         </span>
@@ -50,25 +52,25 @@ export function DiscussionSection({ targetType, targetId }: Props) {
       <div className="mt-4">
         {user && user.role === 'pending' ? (
           <div className="rounded-xl border border-gold-400 bg-gold-100 p-5 text-sm">
-            승인 대기 중입니다. 관리자가 승인하면 토론에 참여할 수 있습니다.
+            {t('discussion.pending')}
           </div>
         ) : user ? (
           <CommentForm
-            label="의견 남기기"
-            submitLabel="댓글 등록"
+            label={t('comment.new')}
+            submitLabel={t('comment.submit')}
             onSubmit={async (body) => {
               await discussion.addComment({ targetType, targetId, parentId: null, body })
             }}
           />
         ) : (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm">
-            <p>로그인 후 참여할 수 있습니다.</p>
+            <p>{t('discussion.loginNotice')}</p>
             <button
               type="button"
               onClick={() => void signIn()}
               className="mt-3 rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white hover:bg-navy-700"
             >
-              {isDemo ? '데모 사용자로 로그인' : '로그인'}
+              {isDemo ? t('auth.demoSignIn') : t('auth.googleSignIn')}
             </button>
           </div>
         )}
@@ -81,7 +83,7 @@ export function DiscussionSection({ targetType, targetId }: Props) {
       )}
 
       {roots.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-600">아직 의견이 없습니다.</p>
+        <p className="mt-6 text-sm text-slate-600">{t('discussion.empty')}</p>
       ) : (
         <ul className="mt-6 space-y-4">
           {roots.map((c) => (

@@ -1,14 +1,16 @@
 import { useAuth } from '../hooks/useAuth'
+import { useI18n } from '../i18n/useI18n'
 
 /** 헤더의 로그인 영역. 데모 로그인일 때는 실제 인증이 아님을 반드시 표시한다. */
 export function AuthBar() {
   const { user, signIn, signOut, isDemo } = useAuth()
+  const { t } = useI18n()
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       {isDemo && (
         <span className="rounded-md bg-gold-100 px-2 py-1 text-xs font-medium text-[#7a5a14]">
-          데모 모드 · 실제 인증 아님
+          {t('auth.demoBadge')}
         </span>
       )}
       {user ? (
@@ -19,7 +21,7 @@ export function AuthBar() {
             onClick={() => void signOut()}
             className="rounded-md border border-slate-300 px-3 py-1.5 text-slate-700 transition-colors hover:bg-slate-100"
           >
-            로그아웃
+            {t('auth.signOut')}
           </button>
         </>
       ) : (
@@ -28,7 +30,7 @@ export function AuthBar() {
           onClick={() => void signIn()}
           className="rounded-md bg-navy-900 px-3 py-1.5 font-medium text-white transition-colors hover:bg-navy-700"
         >
-          {isDemo ? '데모 사용자로 로그인' : 'Google로 로그인'}
+          {isDemo ? t('auth.demoSignIn') : t('auth.googleSignIn')}
         </button>
       )}
     </div>

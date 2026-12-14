@@ -1,12 +1,14 @@
-import type { Publication, Project } from '../data/types'
+import type { Project, Publication } from '../data/types'
+import type { MessageKey } from '../i18n/messages'
 
-export const publicationTypeLabel: Record<Publication['type'], string> = {
-  journal: '학술지',
-  conference: '학술대회',
-  book: '저서',
+/** 유형·상태 값을 번역 사전의 키로 연결한다. 실제 문구는 t()로 가져온다. */
+export const publicationTypeKey: Record<Publication['type'], MessageKey> = {
+  journal: 'pubType.journal',
+  conference: 'pubType.conference',
+  book: 'pubType.book',
 }
 
-export const projectStatusLabel: Record<Project['status'], string> = {
-  ongoing: '진행 중',
-  completed: '완료',
+export const projectStatusKey: Record<Project['status'], MessageKey> = {
+  ongoing: 'projStatus.ongoing',
+  completed: 'projStatus.completed',
 }

@@ -7,6 +7,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useServices } from '../hooks/useServices'
+import { useI18n } from '../i18n/useI18n'
 
 const linkClass =
   'inline-flex items-center rounded-md border border-white/30 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10'
@@ -14,6 +15,7 @@ const linkClass =
 export function HomePage() {
   useDocumentTitle()
   const { portfolio } = useServices()
+  const { t } = useI18n()
   const load = useCallback(async () => {
     const [profile, publications, projects] = await Promise.all([
       portfolio.getProfile(),
@@ -34,16 +36,16 @@ export function HomePage() {
               {data.profile.photoURL ? (
                 <img
                   src={data.profile.photoURL}
-                  alt={`${data.profile.name} 프로필 사진`}
+                  alt={t('home.photoAlt', { name: data.profile.name })}
                   className="h-40 w-40 shrink-0 rounded-2xl object-cover ring-4 ring-gold-500/60"
                 />
               ) : (
                 <div
                   role="img"
-                  aria-label="프로필 사진 자리"
+                  aria-label={t('home.photoPlaceholderLabel')}
                   className="flex h-40 w-40 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-sm text-slate-300 ring-4 ring-gold-500/60"
                 >
-                  사진 자리
+                  {t('home.photoPlaceholder')}
                 </div>
               )}
               <div>
@@ -57,7 +59,7 @@ export function HomePage() {
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200">
                   {data.profile.bio}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="연구 관심 분야">
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label={t('home.interests')}>
                   {data.profile.interests.map((i) => (
                     <li
                       key={i}
@@ -71,7 +73,7 @@ export function HomePage() {
                   {data.profile.email && (
                     <li>
                       <a className={linkClass} href={`mailto:${data.profile.email}`}>
-                        이메일
+                        {t('home.email')}
                       </a>
                     </li>
                   )}
@@ -105,17 +107,17 @@ export function HomePage() {
           </section>
 
           {/* 숫자 요약 */}
-          <section aria-label="연구 실적 요약" className="border-b border-slate-200 bg-white">
+          <section aria-label={t('home.statsLabel')} className="border-b border-slate-200 bg-white">
             <dl className="mx-auto grid max-w-5xl grid-cols-3 divide-x divide-slate-200 px-4">
               {[
-                ['논문·저서', data.publications.length],
+                [t('home.statPubs'), data.publications.length],
                 [
-                  'SSCI/SCI 논문',
+                  t('home.statIndexed'),
                   data.publications.filter((p) =>
                     p.indexing.some((i) => i === 'SSCI' || i === 'SCI'),
                   ).length,
                 ],
-                ['진행 중 프로젝트', data.projects.filter((p) => p.status === 'ongoing').length],
+                [t('home.ongoing'), data.projects.filter((p) => p.status === 'ongoing').length],
               ].map(([label, value]) => (
                 <div key={label} className="py-5 text-center">
                   <dd className="font-serif text-3xl font-bold text-navy-900">{value}</dd>
@@ -131,11 +133,11 @@ export function HomePage() {
                 id="recent-heading"
                 aside={
                   <Link to="/publications" className="font-medium text-navy-700 hover:underline">
-                    전체 보기 →
+                    {t('common.viewAll')}
                   </Link>
                 }
               >
-                최근 논문
+                {t('home.recent')}
               </SectionHeading>
               <div className="mt-5 space-y-3">
                 {data.publications.slice(0, 3).map((p) => (
@@ -149,11 +151,11 @@ export function HomePage() {
                 id="ongoing-heading"
                 aside={
                   <Link to="/projects" className="font-medium text-navy-700 hover:underline">
-                    전체 보기 →
+                    {t('common.viewAll')}
                   </Link>
                 }
               >
-                진행 중 프로젝트
+                {t('home.ongoing')}
               </SectionHeading>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {data.projects

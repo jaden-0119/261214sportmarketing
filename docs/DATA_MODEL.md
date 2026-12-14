@@ -121,3 +121,15 @@ orderBy createdAt asc
 - 프로필·논문·프로젝트: 누구나 읽기 / admin만 쓰기
 - 댓글: 읽기 누구나 / 생성은 member·admin 본인 uid, 본문 1~2000자, `createdAt == request.time` / 수정은 작성자만(`body`, `updatedAt`, `deleted`만) / 실제 삭제는 admin만
 - users: 본인은 `pending`으로만 생성, `role` 수정 불가 / admin은 role 변경 가능
+
+## 영어 번역 (선택 필드)
+
+`profile/main`, `publications/{id}`, `projects/{id}` 문서에는 선택 필드 `i18n`을 둘 수 있습니다. 영어 화면에서 해당 항목만 덮어쓰며, 없으면 기본(한국어) 값이 그대로 보입니다.
+
+```
+i18n: { en: { title: '...', abstract: '...', keywords: ['...'] } }
+```
+
+- 논문: `title`, `authors`, `venue`, `abstract`, `keywords`
+- 프로젝트: `title`, `summary`, `funder`, `members`
+- 프로필: `name`, `title`, `affiliation`, `bio`, `interests`, `lab` 등 (`lab`은 통째로 교체)
