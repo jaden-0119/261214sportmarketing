@@ -76,27 +76,6 @@ export const cvKo: CvSection[] = [
     ],
   },
   {
-    id: 'books',
-    title: '전문서적 (총 10권)',
-    groups: [
-      {
-        heading: '공동저자: 송정명, 김효림, 정권혁 · 출판사: (사)한국태권도문화연구원',
-        entries: [
-          { text: '태권도 수련생을 위한 52주 자녀교육 1 (2024)' },
-          { text: '태권도 수련생을 위한 52주 건강 1 (2024)' },
-          { text: '태권도 수련생을 위한 52주 인성동화 1 (2024)' },
-          { text: '태권도 수련생을 위한 52주 자녀교육 2 (2024)' },
-          { text: '태권도 수련생을 위한 52주 건강 2 (2024)' },
-          { text: '태권도 수련생을 위한 52주 인성동화 2 (2024)' },
-          { text: '태권도 수련생을 위한 52주 자녀교육 3 (2024)' },
-          { text: '태권도 수련생을 위한 52주 건강 3 (2024)' },
-          { text: '태권도 수련생을 위한 52주 인성동화 3 (2024)' },
-          { text: '태권도 수련생을 위한 52주 인성동화 4 (2024)' },
-        ],
-      },
-    ],
-  },
-  {
     id: 'conferences',
     title: '학술대회 발표실적 (총 9건)',
     groups: [
@@ -295,28 +274,6 @@ export const cvEn: CvSection[] = [
           { text: 'Director, Korean Society of Sport Industry and Management' },
           { text: 'Academic Director, Korean Society of Convergence Science' },
           { text: 'Director, Korean Society of Sport Science' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'books',
-    title: 'Books (10 volumes in total)',
-    groups: [
-      {
-        heading:
-          'Co-authors: Jung-Myeong Song, Hyo-Rim Kim, Kwon-Hyuk Jeong · Publisher: Korea Taekwondo Culture Research Institute',
-        entries: [
-          { text: '52 Weeks of Parenting Education for Taekwondo Trainees, Vol. 1 (2024)' },
-          { text: '52 Weeks of Health for Taekwondo Trainees, Vol. 1 (2024)' },
-          { text: '52 Weeks of Character-Building Stories for Taekwondo Trainees, Vol. 1 (2024)' },
-          { text: '52 Weeks of Parenting Education for Taekwondo Trainees, Vol. 2 (2024)' },
-          { text: '52 Weeks of Health for Taekwondo Trainees, Vol. 2 (2024)' },
-          { text: '52 Weeks of Character-Building Stories for Taekwondo Trainees, Vol. 2 (2024)' },
-          { text: '52 Weeks of Parenting Education for Taekwondo Trainees, Vol. 3 (2024)' },
-          { text: '52 Weeks of Health for Taekwondo Trainees, Vol. 3 (2024)' },
-          { text: '52 Weeks of Character-Building Stories for Taekwondo Trainees, Vol. 3 (2024)' },
-          { text: '52 Weeks of Character-Building Stories for Taekwondo Trainees, Vol. 4 (2024)' },
         ],
       },
     ],
