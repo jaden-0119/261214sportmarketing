@@ -4,7 +4,7 @@ import { cvEn, cvKo } from './cv'
 /**
  * 교수 프로필.
  * 이름·소속·직위·이메일·사진·Scholar/ORCID 링크는 실제 정보이고, 소개문은 임시 값입니다.
- * 영어 화면에 보이는 내용은 아래 i18n.en 안에 있습니다. (영문 이름 표기는 확인 후 수정하세요.)
+ * 영어 화면에 보이는 내용은 아래 i18n.en 안에 있습니다.
  */
 export const profile: ResearcherProfile = {
   name: '정권혁',
@@ -39,7 +39,7 @@ export const profile: ResearcherProfile = {
   i18n: {
     en: {
       cv: cvEn,
-      name: 'Kwonhyuk Jung',
+      name: 'Kwon-Hyuk Jeong',
       title: 'Assistant Professor',
       affiliation: 'Department of Sport Marketing, Keimyung University',
       bio: 'My research examines the psychology and behavior of sport consumers. This text is a placeholder; please replace it with your own research statement.',

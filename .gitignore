@@ -24,3 +24,6 @@ npm-debug.log*
 
 # Netlify 로컬 폴더
 .netlify
+
+# Claude Code local settings
+.claude/settings.local.json
