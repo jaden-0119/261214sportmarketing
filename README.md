@@ -100,3 +100,12 @@ netlify.toml         Netlify 배포 설정
 - 댓글은 **일반 텍스트**로만 표시합니다(HTML은 글자 그대로 보임). `dangerouslySetInnerHTML`은 린트 규칙으로 금지되어 있습니다.
 - `.env`, `.env.local`은 `.gitignore`에 포함되어 있어 GitHub에 올라가지 않습니다. API 키는 코드에 적지 않습니다.
 - 서버 코드가 없는 순수 정적 사이트입니다.
+
+## 새 논문 자동 확인 (매월 1일)
+
+- `.github/workflows/sync-publications.yml`이 매월 1일(한국 시간 오전 9시) ORCID와 OpenAlex에서 논문을 조회합니다.
+- 사이트에 없는 논문이 있으면 GitHub **Issues**에 "새 논문 후보" 이슈가 생기고, 붙여 넣을 코드가 들어 있습니다.
+- 사이트 파일은 자동으로 바뀌지 않으므로 Netlify 배포 크레딧을 쓰지 않습니다. 확인 후 `publications.ts`에 직접 붙여 넣으세요.
+- 지금 바로 해 보려면 GitHub 저장소의 **Actions → 새 논문 후보 조회 → Run workflow**를 누르세요.
+- 내 논문이 아닌 항목은 `scripts/publication-ignore.json`에 제목을 적으면 다시 나오지 않습니다.
+- 직접 실행: `node scripts/sync-publications.mjs`
