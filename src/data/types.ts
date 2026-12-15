@@ -45,6 +45,8 @@ export interface Publication {
   /** 영어 화면용 번역. 있는 항목만 덮어쓰고, 없으면 기본(한국어) 값을 그대로 쓴다. */
   i18n?: {
     en?: Partial<Pick<Publication, 'title' | 'authors' | 'venue' | 'abstract' | 'keywords'>>
+    /** 영어 화면에서 원문(한국어) 값을 되살리기 위한 보관본. 데이터에는 직접 쓰지 않고 localizePublication이 채운다. */
+    ko?: Partial<Pick<Publication, 'title' | 'authors' | 'venue'>>
   }
 }
 

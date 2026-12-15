@@ -10,7 +10,10 @@ export function localizeProfile(p: ResearcherProfile, lang: Lang): ResearcherPro
   return lang === 'en' ? { ...p, ...p.i18n?.en } : p
 }
 export function localizePublication(p: Publication, lang: Lang): Publication {
-  return lang === 'en' ? { ...p, ...p.i18n?.en } : p
+  if (lang !== 'en') return p
+  // 영어로 덮어쓰기 전에 원문을 보관해 두어, 인용 복사에서 한국어판을 다시 만들 수 있게 한다.
+  const ko = p.i18n?.ko ?? { title: p.title, authors: p.authors, venue: p.venue }
+  return { ...p, ...p.i18n?.en, i18n: { ...p.i18n, ko } }
 }
 export function localizeProject(p: Project, lang: Lang): Project {
   return lang === 'en' ? { ...p, ...p.i18n?.en } : p

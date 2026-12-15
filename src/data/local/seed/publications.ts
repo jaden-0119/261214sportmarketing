@@ -184,6 +184,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on Perceptual Differences by Continent Regarding Spectator Appeal, National Image, and Host Destination Image at International Open Taekwondo Championships',
+        authors: ['Jeong, Kwon-Hyuk', 'Ji, Ho-Chul'],
+        venue: 'Journal of Martial Arts',
+      },
+    },
   },
   {
     id: 'pub-10',
@@ -278,6 +286,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          "텍스트 마이닝 기법을 활용한 ‘골프공’에 관한 키워드 분석 [Keyword analysis of 'golf balls' using text mining techniques]",
+        authors: ['Jeong, Kwon-Hyuk', 'You, Jiung'],
+        venue: 'Journal of Converging Sport and Exercise Sciences',
+      },
+    },
   },
   {
     id: 'pub-15',
@@ -296,6 +312,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on the Relationship between the Servicescape of a Taekwondo Gym and the VAB Model: Focusing on the Mediating Effect of Perception of Reciprocity',
+        authors: ['Jeong, Kwon-Hyuk', 'Yoo, Hyo-Jung'],
+        venue: 'Journal of Martial Arts',
+      },
+    },
   },
   {
     id: 'pub-16',
@@ -315,6 +339,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          "The Effect of KLPGA Champions Tour Sponsors' Sponsorship Activities on User Intention: Focusing on the Mediating Effect of ESG",
+        authors: ['Kim, Seo-Yun', 'Jeong, Kwon-Hyuk'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-17',
@@ -333,6 +365,13 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: 'A Study on the Safety Behavior of Sports Leaders for ESG Management',
+        authors: ['Jeong, Kwon-Hyuk', 'Sul, Min-Sin'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-18',
@@ -351,6 +390,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The mediating effect of career growth opportunities in the relationship between positive psychological capital and customer orientation of Taekwondo instructors',
+        authors: ['Jeong, Kwon-Hyuk', 'Jung, Myung-Kyu'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-19',
@@ -369,6 +416,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Moderating Effect of Resilience on the Relationship between Job Stress and Job Satisfaction among Taekwondo Instructors',
+        authors: ['Jeong, Kwon-Hyuk', 'Jung, Myung-Kyu'],
+        venue: 'The World Society of Taekwondo Culture',
+      },
+    },
   },
   {
     id: 'pub-20',
@@ -547,6 +602,13 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: 'A Study on Selected Attribute of Taekwondo Equipment" Consumers Using VAB Model',
+        authors: ['Jeong, Kwon-Hyuk', 'Ji, Ho-Chul'],
+        venue: 'Journal of Martial Arts',
+      },
+    },
   },
   {
     id: 'pub-31',
@@ -566,6 +628,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The impact of the servicescape of a public golf course on behavioral intention : Focusing on the mediating effect of experiential value',
+        authors: ['Kang, Mo-Hun', 'Jeong, Kwon-Hyuk'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-32',
@@ -584,6 +654,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on Consumption Propensity of Taekwondo Equipment’ Consumers Using VAB Model',
+        authors: ['Jeong, Kwon-Hyuk', 'Ji, Ho-Chul'],
+        venue: 'The Korea Journal of Sport',
+      },
+    },
   },
   {
     id: 'pub-33',
@@ -602,6 +680,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on Relationship between Black Consumers Behavior in Taekwondo Gyms and Emotional Exhaustion and Job Embeddedness',
+        authors: ['Hwang, In-Taek', 'Jeong, Kwon-Hyuk'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-34',
@@ -621,6 +707,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'Impact of the Emotional Labor of the Coaches of Taekwondo Studios on Customer Orientation : Focused on the Mediating Effects of Career Growth Opportunities',
+        authors: ['Kim, Tae-Gon', 'Jeong, Kwon-Hyuk'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-35',
@@ -639,6 +733,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          "골프용품 소비자의 체면민감성이 과시적 소비성향 및 소비행동에 미치는 영향 [The effect of golf equipment consumers' face sensitivity on conspicuous consumption tendency and consumption behavior]",
+        authors: ['You, Jiung', 'Jeong, Kwon-Hyuk'],
+        venue: 'Journal of Converging Sport and Exercise Sciences',
+      },
+    },
   },
   {
     id: 'pub-36',
@@ -657,6 +759,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          '체험경제이론을 적용한 MZ 세대의 프로야구 관람경험과 관람행동의 관계 [The relationship between professional baseball spectating experience and spectating behavior among Generation MZ applying experience economy theory]',
+        authors: ['Jeong, Geon-Ha', 'Jeon, Ik-Ki', 'Jeong, Kwon-Hyuk'],
+        venue: 'The Korean Journal of Physical Education',
+      },
+    },
   },
   {
     id: 'pub-37',
@@ -675,6 +785,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Service Scape on Perceived Value and Loyalty of Customer of Golf Driving Range',
+        authors: ['Jeong, Kwon-Hyuk', 'Kim, Nam-Sig'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-38',
@@ -693,6 +811,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on the Structural Relationship between Taekwondo Gymnasium Selection Attributes and Parents’ Perceived Values and Behavioral Intentions',
+        authors: ['Kim, Dong-Hyun', 'Woo, In-Soo', 'Jeong, Kwon-Hyuk', 'Park, Soo-Keun'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-39',
@@ -712,6 +838,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Consumers’ Value Assessment on Brand Preference in Golf Club Brand Marketing : Focused on the Mediating Effect of Golf Brand Advertising image',
+        authors: ['Kim, Jun-Sung', 'Jeong, Kwon-Hyuk'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-40',
@@ -730,6 +864,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          '태권도장의 지도자 고용 환경 개선 방안 고찰 [A study on measures to improve the employment environment of Taekwondo gym instructors]',
+        authors: ['Kim, Hyunsung', 'Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Journal of Converging Sport and Exercise Sciences',
+      },
+    },
   },
   {
     id: 'pub-41',
@@ -749,6 +891,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on Taekwondo Crisis Response Plan to Overcome the Pandemic Era : Focused on Trainee Parents and Taekwondo Gymnasium Managers',
+        authors: ['Jeong, Kwon-Hyuk'],
+        venue: 'The Korea Journal of Sport',
+      },
+    },
   },
   {
     id: 'pub-42',
@@ -767,6 +917,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effects of the 2022 Goyang World Taekwondo Poomsae Championships Watching Experience Elements on Watching Behavior: Mediating Effect of Image',
+        authors: ['Jeong, Geon-Ha', 'Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Journal of Sport and Leisure Studies',
+      },
+    },
   },
   {
     id: 'pub-43',
@@ -785,6 +943,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          "The Effect of Arousal Seeking Tendence in Martial Arts Tricking Participant' Flow Experience and Exercise Addiction",
+        authors: ['Lee, Ye-Ji', 'Jeong, Kwon-Hyuk'],
+        venue: 'The Korea Journal of Sport',
+      },
+    },
   },
   {
     id: 'pub-44',
@@ -804,6 +970,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'Effect of Taekwondo Trainee’s Parents’ Understanding of COVID-19 on Intention to Continuous Participation Intention : Mediating Effects of Risk Perception and Safety Consciousness',
+        authors: ['Jeong, Kwon-Hyuk'],
+        venue: 'The Korea Journal of Sport',
+      },
+    },
   },
   {
     id: 'pub-45',
@@ -822,6 +996,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effects of Life Style of Participants of Marathon on Perceived Value and Brand Attitude',
+        authors: ['Lee, Yeji', 'Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-46',
@@ -840,6 +1022,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Bowling Club Player’s Leisure Satisfaction on Exercise Addiction : Focusing on the Mediating Effect of Flow',
+        authors: ['Jeong, Kwon-Hyuk', 'Kim, Sang-Cheon', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-47',
@@ -859,6 +1049,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Golf Driving Range Selection Attributes on Customer’s Revisit Intention : Focusing on the Mediating Effect of Benefits Sought',
+        authors: ['You, Ji-Ung', 'Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-48',
@@ -894,6 +1092,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Enjoyment Factors of Participants in Water Sports Classes on Re-participation intention: Focusing on the Mediating Effect of Sports Immersion',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-50',
@@ -912,6 +1118,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on the Effect of Social Face Sensitivity on Impulse Buying Tendency : Focusing on the Mediating Effect of Conspicuous Consumption',
+        authors: ['Kim, Dong-Kyun', 'Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-51',
@@ -931,6 +1145,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'Impact of Sports Brand Shops’ Service Recovery Justice on Customers’ Recovery Satisfaction: Focused on the Mediating Effect of Authenticity in the Recovery Process',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sport Management',
+      },
+    },
   },
   {
     id: 'pub-52',
@@ -949,6 +1171,13 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title: 'A Study On Analyze of ‘Taekwondowon’Using Big data Text-mining Analysis',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Journal of Martial Arts',
+      },
+    },
   },
   {
     id: 'pub-53',
@@ -967,6 +1196,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effect of Golf Participants of Social Face Sensitivity on Symbolic Consumption and Conspicuous Consumption',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Journal of Golf Studies',
+      },
+    },
   },
   {
     id: 'pub-54',
@@ -985,6 +1222,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'A Study on the Perception Change in Professional Baseball Using Big Data Text-mining Analysis',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-55',
@@ -1004,7 +1249,11 @@ export const publications: Publication[] = [
     createdAt: stamp,
     updatedAt: stamp,
     i18n: {
-      en: { title: 'A study on analyze of ‘Gocheok Sky Dome’ using big data text-mining analysis' },
+      en: {
+        title: 'A Study on Analyze of ‘Gocheok Sky Dome’ Using Big Data Text-mining Analysis',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
     },
   },
   {
@@ -1025,6 +1274,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          "Impulse Buying and Golf Items: Difference between Propensity for Conspicuous Consumption and Decency Sensitivity According to the Degree of Golf Participants' Impulse Buying Tendency",
+        authors: ['Jeong, Kwon-Hyuk', 'Choi, Jeong-Il', 'Jeon, Ik-Ki'],
+        venue: 'Journal of Golf Studies',
+      },
+    },
   },
   {
     id: 'pub-57',
@@ -1044,6 +1301,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'Study of Resocialization Process and Career Formation of Dropout Adolescent Taekwondo Players',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki', 'Lu, Yurong'],
+        venue: 'The Korea Journal of Sport',
+      },
+    },
   },
   {
     id: 'pub-58',
@@ -1062,6 +1327,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The Effects of Servicescape of New Professional Baseball Stadium on Relationship Quality and Behavior Intention',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki', 'Lu, Yurong'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-59',
@@ -1080,6 +1353,14 @@ export const publications: Publication[] = [
     featured: false,
     createdAt: stamp,
     updatedAt: stamp,
+    i18n: {
+      en: {
+        title:
+          'The effect of service recovery justice in sports brand stores on customers" recovery satisfaction and behavioral intentions',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
   },
   {
     id: 'pub-60',

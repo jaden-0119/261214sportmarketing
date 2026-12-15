@@ -235,3 +235,30 @@ export function formatCitation(pub: Publication, style: CitationStyle): string {
       return formatBibtex(pub)
   }
 }
+
+// ------------------------------------------------- KCI 논문의 한국어/영어판
+
+export type CitationLang = 'ko' | 'en'
+
+/** KCI 등재(후보) 학술지 논문인지. 이런 논문은 한국어판·영어판 인용을 고를 수 있다. */
+export function isKciPublication(pub: Publication): boolean {
+  return pub.indexing.includes('KCI') && pub.type === 'journal'
+}
+
+/**
+ * 인용에 쓸 한국어판·영어판 논문 정보를 돌려준다.
+ * 화면 언어와 상관없이 같은 결과가 나온다(영어 화면이면 localizePublication이 원문을 i18n.ko에 보관해 둔다).
+ */
+export function citationVersions(pub: Publication): Record<CitationLang, Publication> {
+  return {
+    ko: { ...pub, ...pub.i18n?.ko },
+    en: { ...pub, ...pub.i18n?.en },
+  }
+}
+
+/** 한국어판과 영어판의 인용이 실제로 다른 KCI 논문인지(같으면 언어 선택이 필요 없다). */
+export function hasDistinctCitationLanguages(pub: Publication): boolean {
+  if (!isKciPublication(pub)) return false
+  const v = citationVersions(pub)
+  return formatApaCitation(v.ko) !== formatApaCitation(v.en)
+}

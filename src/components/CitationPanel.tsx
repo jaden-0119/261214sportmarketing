@@ -4,7 +4,10 @@ import { useI18n } from '../i18n/useI18n'
 import {
   CITATION_STYLES,
   CITATION_STYLE_LABELS,
+  citationVersions,
   formatCitation,
+  hasDistinctCitationLanguages,
+  type CitationLang,
   type CitationStyle,
 } from '../lib/citation'
 import { CopyCitationButton } from './CopyCitationButton'
@@ -22,9 +25,14 @@ const NOTE_KEYS: Record<
 
 /** 인용 형식(APA·Vancouver·Harvard·RIS·BibTeX)을 골라 보고 복사하는 영역. */
 export function CitationPanel({ pub }: { pub: Publication }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [style, setStyle] = useState<CitationStyle>('apa')
-  const text = formatCitation(pub, style)
+  // KCI 논문은 한국어판/영어판 중 골라 복사할 수 있다. 처음에는 화면 언어를 따른다.
+  const [citeLang, setCiteLang] = useState<CitationLang>(lang)
+  const chooseLang = hasDistinctCitationLanguages(pub)
+  const target = chooseLang ? citationVersions(pub)[citeLang] : pub
+  const text = formatCitation(target, style)
+  const langName = citeLang === 'ko' ? t('cite.langKo') : t('cite.langEn')
   const isCode = style === 'ris' || style === 'bibtex'
 
   return (
@@ -46,6 +54,26 @@ export function CitationPanel({ pub }: { pub: Publication }) {
           </button>
         ))}
       </div>
+      {chooseLang && (
+        <div role="group" aria-label={t('cite.lang')} className="mt-2 flex items-center gap-1.5">
+          <span className="mr-1 text-sm text-muted">{t('cite.lang')}</span>
+          {(['ko', 'en'] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={citeLang === l}
+              onClick={() => setCiteLang(l)}
+              className={`rounded-md border px-2.5 py-0.5 text-sm transition-colors ${
+                citeLang === l
+                  ? 'border-km-red bg-km-red-50 font-medium text-km-red-700'
+                  : 'border-km-blue-100 bg-white text-muted hover:bg-km-blue-50'
+              }`}
+            >
+              {l === 'ko' ? t('cite.langKo') : t('cite.langEn')}
+            </button>
+          ))}
+        </div>
+      )}
       {isCode ? (
         <pre
           data-testid="citation-text"
@@ -64,9 +92,12 @@ export function CitationPanel({ pub }: { pub: Publication }) {
       <p className="mt-1 text-xs text-slate-600">{t(NOTE_KEYS[style])}</p>
       <div className="mt-2">
         <CopyCitationButton
-          key={style}
+          key={`${style}-${citeLang}`}
           text={text}
-          label={t('copy.button', { style: CITATION_STYLE_LABELS[style] })}
+          label={
+            t('copy.button', { style: CITATION_STYLE_LABELS[style] }) +
+            (chooseLang ? ` (${langName})` : '')
+          }
         />
       </div>
     </div>

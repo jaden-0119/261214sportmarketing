@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { Publication } from '../data/types'
+import { localizePublication } from './localize'
 import {
+  citationVersions,
   formatBibtex,
   formatCitation,
   formatHarvardCitation,
   formatRis,
   formatVancouverCitation,
+  hasDistinctCitationLanguages,
+  isKciPublication,
 } from './citation'
 
 const journal: Publication = {
@@ -116,5 +120,52 @@ describe('formatCitation', () => {
     expect(formatCitation(journal, 'ris')).toBe(formatRis(journal))
     expect(formatCitation(journal, 'bibtex')).toBe(formatBibtex(journal))
     expect(formatCitation(journal, 'apa')).toContain('(2024).')
+  })
+})
+
+describe('KCI 논문의 한국어/영어판', () => {
+  const kci: Publication = {
+    ...journal,
+    id: 'pub-k',
+    title: '태권도장 서비스스케이프 연구',
+    authors: ['정권혁', '전익기'],
+    venue: '한국체육과학회지',
+    indexing: ['KCI'],
+    i18n: {
+      en: {
+        title: 'A study on servicescape of Taekwondo gyms',
+        authors: ['Jeong, Kwon-Hyuk', 'Jeon, Ik-Ki'],
+        venue: 'Korean Journal of Sports Science',
+      },
+    },
+  }
+
+  it('KCI 학술지 논문만 해당하고, 한·영 정보가 다를 때만 언어 선택이 필요하다', () => {
+    expect(isKciPublication(kci)).toBe(true)
+    expect(hasDistinctCitationLanguages(kci)).toBe(true)
+    expect(isKciPublication({ ...kci, indexing: ['SSCI'] })).toBe(false)
+    expect(hasDistinctCitationLanguages({ ...kci, i18n: undefined })).toBe(false)
+  })
+
+  it('한국어판은 원문, 영어판은 영문 제목·저자·학술지로 인용한다', () => {
+    const v = citationVersions(kci)
+    expect(formatCitation(v.ko, 'apa')).toContain('정권혁, & 전익기.')
+    expect(formatCitation(v.ko, 'apa')).toContain('한국체육과학회지')
+    expect(formatCitation(v.en, 'apa')).toContain('Jeong, K.-H., & Jeon, I.-K.')
+    expect(formatCitation(v.en, 'apa')).toContain('Korean Journal of Sports Science')
+    expect(formatCitation(v.en, 'bibtex')).toContain('journal = {Korean Journal of Sports Science}')
+  })
+
+  it('영어 화면으로 바뀐 논문에서도 한국어판을 되살릴 수 있다', () => {
+    const localized = localizePublication(kci, 'en')
+    expect(localized.title).toBe('A study on servicescape of Taekwondo gyms')
+    const v = citationVersions(localized)
+    expect(v.ko.title).toBe('태권도장 서비스스케이프 연구')
+    expect(v.ko.authors).toEqual(['정권혁', '전익기'])
+    expect(v.en.title).toBe('A study on servicescape of Taekwondo gyms')
+    // 다시 적용해도 원문 보관본이 덮어써지지 않는다
+    expect(citationVersions(localizePublication(localized, 'en')).ko.title).toBe(
+      '태권도장 서비스스케이프 연구',
+    )
   })
 })

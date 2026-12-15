@@ -94,6 +94,9 @@ export const ko = {
   'pub.keywords': '키워드',
   'pub.cite': '인용',
   'pub.citeNote': '붙여넣은 뒤 학술지명과 권 번호는 이탤릭으로 바꿔 주세요.',
+  'cite.lang': '인용 언어',
+  'cite.langKo': '한국어',
+  'cite.langEn': 'English',
   'cite.noteVancouver':
     '학술지명은 전체 이름으로 표기했습니다. 투고 규정이 약어를 요구하면 NLM 약어로 바꿔 주세요.',
   'cite.noteRis':
@@ -229,6 +232,9 @@ export const en: Record<MessageKey, string> = {
   'pub.keywords': 'Keywords',
   'pub.cite': 'Citation',
   'pub.citeNote': 'After pasting, italicize the journal name and volume number.',
+  'cite.lang': 'Citation language',
+  'cite.langKo': '한국어',
+  'cite.langEn': 'English',
   'cite.noteVancouver':
     'Journal names are written in full. If the journal requires abbreviations, replace them with the NLM abbreviation.',
   'cite.noteRis':
